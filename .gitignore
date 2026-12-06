@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets — never commit these
+.env
+.env.local
+.env.production
+.env.cpanel.example
+config.php
+config.local.php
+credentials.json
+*.pem
+*.key
+
+# Runtime / build output
+dist/
+build/
+.cache/
+cache/
+storage/logs/
+logs/
+*.log
+error_log*
+
+# Databases and archives
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.zip
+
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Model + market data
+*.onnx
+*.csv
+data/cache/

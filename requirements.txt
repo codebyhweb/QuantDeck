@@ -1,0 +1,22 @@
+# TradeLab - Phase 1 dependencies
+#
+# Only packages that are actually imported are listed here.
+#
+# PYTHON VERSION MATTERS. MetaTrader5 ships a separate native wheel per CPython
+# version, and Windows' code-integrity policy (Smart App Control) blocks wheels
+# it has no reputation for. The brand-new cp314 build was blocked on the
+# development machine while cp313 loaded fine, so 3.13 is the verified choice.
+# See the Troubleshooting section of README.md.
+#
+# numpy is NOT a runtime dependency: TradeLab never imports it directly, it
+# arrives via pandas, and MT5 rate arrays are handed straight to pandas rather
+# than manipulated as arrays. It is used by the test suite only.
+
+# --- Runtime -------------------------------------------------------------
+MetaTrader5>=5.0.5572
+pandas>=2.0
+python-dotenv>=1.0
+
+# --- Testing -------------------------------------------------------------
+pytest>=8.0
+numpy>=1.24
