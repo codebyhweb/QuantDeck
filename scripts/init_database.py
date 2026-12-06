@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Create the TradeLab SQLite schema.
+"""Create the QuantDeck SQLite schema.
 
 Usage::
 
@@ -22,12 +22,12 @@ if str(PROJECT_ROOT) not in sys.path:
 from app.config import Config  # noqa: E402
 from app.database.connection import Database  # noqa: E402
 from app.database.schema import SCHEMA_VERSION, create_schema, get_schema_version  # noqa: E402
-from app.errors import ConfigError, TradeLabError  # noqa: E402
+from app.errors import ConfigError, QuantDeckError  # noqa: E402
 from app.logging_config import configure_logging  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Create the TradeLab SQLite schema.")
+    parser = argparse.ArgumentParser(description="Create the QuantDeck SQLite schema.")
     parser.add_argument("--env-file", default=None, help="Path to the dotenv file")
     parser.add_argument(
         "--reset",
@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
             tables = db.table_names()
             integrity = db.integrity_check()
             version = get_schema_version(db) or SCHEMA_VERSION
-    except TradeLabError as exc:
+    except QuantDeckError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return exc.exit_code
 

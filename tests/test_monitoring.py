@@ -40,7 +40,7 @@ def test_config(tmp_path: Path, temp_db: Database) -> Config:
 # ProcessLock Tests
 # ---------------------------------------------------------------------------
 def test_process_lock_acquire_and_release(tmp_path: Path) -> None:
-    lock_file = tmp_path / "tradelab.lock"
+    lock_file = tmp_path / "quantdeck.lock"
     lock = ProcessLock(lock_file)
 
     assert not lock_file.exists()
@@ -53,7 +53,7 @@ def test_process_lock_acquire_and_release(tmp_path: Path) -> None:
 
 
 def test_process_lock_duplicate_prevented(tmp_path: Path) -> None:
-    lock_file = tmp_path / "tradelab.lock"
+    lock_file = tmp_path / "quantdeck.lock"
     lock1 = ProcessLock(lock_file)
     lock2 = ProcessLock(lock_file)
 
@@ -65,7 +65,7 @@ def test_process_lock_duplicate_prevented(tmp_path: Path) -> None:
 
 
 def test_process_lock_stale_recovery(tmp_path: Path) -> None:
-    lock_file = tmp_path / "tradelab.lock"
+    lock_file = tmp_path / "quantdeck.lock"
     # Write a nonexistent PID (e.g., 999999)
     lock_file.write_text("999999:0.0", encoding="utf-8")
 
@@ -80,7 +80,7 @@ def test_process_lock_stale_recovery(tmp_path: Path) -> None:
 
 
 def test_process_lock_is_locked(tmp_path: Path) -> None:
-    lock_file = tmp_path / "tradelab.lock"
+    lock_file = tmp_path / "quantdeck.lock"
     assert ProcessLock.is_locked(lock_file) == (False, None)
 
     # Stale lock with dead PID

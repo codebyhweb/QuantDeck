@@ -4,7 +4,7 @@ Pure Python on purpose: no MT5 and no pandas import, so these rules are unit
 testable anywhere and run identically in the CLI.
 
 Nothing here ever *repairs* data. An invalid candle is rejected and its reason
-recorded; TradeLab never fills, interpolates or clamps a broker value
+recorded; QuantDeck never fills, interpolates or clamps a broker value
 (requirement 30).
 """
 
@@ -79,7 +79,7 @@ def validate_candle(record: Mapping[str, Any]) -> tuple[dict[str, Any] | None, R
         # Requirement 31: no naive datetimes. Reject rather than guess.
         return None, Rejection(
             reason="naive_timestamp",
-            detail="timestamp has no timezone; TradeLab stores UTC only",
+            detail="timestamp has no timezone; QuantDeck stores UTC only",
             timestamp=raw_timestamp.isoformat(),
         )
 
@@ -194,7 +194,7 @@ def validate_candles(records: Iterable[Mapping[str, Any]]) -> ValidationResult:
 #: These are the standard MetaQuotes/FX week boundaries. They are deliberately
 #: conservative: public holidays, broker-specific maintenance windows and
 #: unusual session times are NOT assumed, so those periods are reported as
-#: *unexpected* gaps. That is the safe direction - TradeLab would rather show
+#: *unexpected* gaps. That is the safe direction - QuantDeck would rather show
 #: the operator a gap that turns out to be a holiday than hide a real hole in
 #: the data.
 #: The FX week closes on Friday evening and reopens on Sunday evening. The hours

@@ -27,7 +27,7 @@ from app.database.repositories import (
     Repositories,
 )
 from app.database.schema import get_metadata, set_metadata
-from app.errors import MT5DataError, TradeLabError
+from app.errors import MT5DataError, QuantDeckError
 from app.logging_config import get_logger
 from app.mt5.market_data import MarketDataService, frame_to_records
 from app.mt5.symbols import SymbolDetails, SymbolService
@@ -367,7 +367,7 @@ class HistoryService:
                 )
             return result
 
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.error("Sync failed for %s %s: %s", requested, key, exc)
             logger.debug("Sync failure detail", exc_info=True)
             return self._failed_result(
@@ -462,7 +462,7 @@ class HistoryService:
                 rows_updated=progress.counts.updated,
                 error_message=message,
             )
-        except TradeLabError:
+        except QuantDeckError:
             logger.error("Could not record the failed run for %s %s.", symbol, timeframe)
 
     def _log_plan(
@@ -594,7 +594,7 @@ class HistoryService:
             gaps = find_gaps(timestamps, timeframe)
             gap_count, unexpected_count, _ = summarize_gaps(gaps)
             return gap_count, unexpected_count, unexpected_missing_bars(gaps)
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.warning("Gap analysis failed for %s %s: %s", symbol, timeframe, exc)
             return (0, 0, 0)
 
@@ -608,7 +608,7 @@ class HistoryService:
         """
         try:
             self.repositories.symbols.upsert_many([asdict(details)])
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.warning("Could not record metadata for %s: %s", details.symbol, exc)
 
     def _resolve_server_offset(self, symbol: str) -> timedelta:
@@ -658,7 +658,7 @@ class HistoryService:
                 "mt5_server_utc_offset_measured_at",
                 to_db(utc_now()) or "",
             )
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.warning("Could not record the server clock offset: %s", exc)
 
 

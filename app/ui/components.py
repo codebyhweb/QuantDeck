@@ -1,4 +1,4 @@
-"""TradeLab Phase 6 - Reusable UI Component Library.
+"""QuantDeck Phase 6 - Reusable UI Component Library.
 
 Provides styled widgets matching the institutional dark navy and green theme:
 - MetricCard: High-level KPI summary card with title, large value, and subtitle

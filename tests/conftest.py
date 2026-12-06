@@ -1,7 +1,7 @@
 """Shared pytest fixtures and test data builders.
 
 Everything here is *test fixture* data used to exercise validation, storage and
-sync bookkeeping in isolation. It is never written to the real TradeLab database
+sync bookkeeping in isolation. It is never written to the real QuantDeck database
 and never presented as broker output - the live MT5 path is covered separately
 by ``tests/test_live_mt5.py`` and ``scripts/test_mt5_connection.py``.
 """
@@ -30,7 +30,7 @@ from app.timeutils import UTC  # noqa: E402
 
 @pytest.fixture(autouse=True)
 def isolated_environment(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Remove every TradeLab setting from the process environment.
+    """Remove every QuantDeck setting from the process environment.
 
     ``Config.load`` reads ``os.environ`` and ``python-dotenv`` writes into it, so
     without this a ``.env`` loaded by one test could leak into the next.
@@ -408,9 +408,9 @@ def scenario_context(direction: int, settings: Any = None, *, now: Any = None):
 def make_config(base_dir: Path, **overrides: Any) -> Config:
     """A fully valid Config rooted at *base_dir*."""
     values: dict[str, Any] = {
-        "APP_NAME": "TradeLab",
-        "DATABASE_PATH": str(base_dir / "tradelab.db"),
-        "LOG_PATH": str(base_dir / "tradelab.log"),
+        "APP_NAME": "QuantDeck",
+        "DATABASE_PATH": str(base_dir / "quantdeck.db"),
+        "LOG_PATH": str(base_dir / "quantdeck.log"),
         "SYMBOLS": "EURUSD,GBPUSD",
         "DEFAULT_TIMEFRAME": "M15",
         "SYNC_TIMEFRAMES": "M15,H1",

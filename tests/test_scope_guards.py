@@ -19,7 +19,7 @@ import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-#: Directories that contain TradeLab's own source.
+#: Directories that contain QuantDeck's own source.
 SOURCE_DIRS = ("app", "scripts", "tests")
 TOP_LEVEL_FILES = ("main.py",)
 
@@ -29,7 +29,7 @@ SELF = Path(__file__).resolve()
 
 
 def python_sources() -> list[Path]:
-    """Every TradeLab source file, excluding the venv, caches and this guard."""
+    """Every QuantDeck source file, excluding the venv, caches and this guard."""
     paths: list[Path] = []
     for directory in SOURCE_DIRS:
         paths.extend(sorted((PROJECT_ROOT / directory).rglob("*.py")))
@@ -47,7 +47,7 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-#: MetaTrader 5 order-execution entry points. TradeLab is analysis only.
+#: MetaTrader 5 order-execution entry points. QuantDeck is analysis only.
 FORBIDDEN_ORDER_FUNCTIONS = (
     "order_send",
     "order_modify",
@@ -100,7 +100,7 @@ class TestNoOrderExecution:
                 if name in text:
                     offenders.append(f"{path.relative_to(PROJECT_ROOT)}: {name}")
         assert offenders == [], (
-            "TradeLab must never place, modify or close an order. Found: " + "; ".join(offenders)
+            "QuantDeck must never place, modify or close an order. Found: " + "; ".join(offenders)
         )
 
     def test_the_guard_would_catch_a_real_offender(self) -> None:

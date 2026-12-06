@@ -41,7 +41,7 @@ import pandas as pd
 
 from app.analysis.candles import frame_from_candle_rows
 from app.backtest.models import CandleBar, DataQuality, DatasetSnapshot
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.services.validation import find_gaps, summarize_gaps, unexpected_missing_bars
 from app.timeframes import normalize_timeframe, timeframe_delta
 from app.timeutils import ensure_utc
@@ -171,7 +171,7 @@ def prepare_dataset(
     start_utc = ensure_utc(start)
     end_utc = ensure_utc(end)
     if end_utc <= start_utc:
-        raise TradeLabError(
+        raise QuantDeckError(
             f"The backtest period is empty: start {start_utc:%Y-%m-%d %H:%M} UTC is not "
             f"before end {end_utc:%Y-%m-%d %H:%M} UTC."
         )

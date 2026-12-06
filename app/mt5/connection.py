@@ -61,7 +61,7 @@ BLOCKED_REMEDY = (
 
 
 def interpreter_summary() -> str:
-    """Describe the interpreter running TradeLab, for diagnostics.
+    """Describe the interpreter running QuantDeck, for diagnostics.
 
     Which Python is running matters here: the MetaTrader5 native wheel is built
     per CPython version, so the same machine can load MT5 under 3.13 and have it

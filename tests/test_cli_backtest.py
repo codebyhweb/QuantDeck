@@ -30,7 +30,7 @@ UTC = timezone.utc
 def write_env_file(tmp_path: Path, **overrides: str) -> Path:
     """A complete .env pointing at a scratch database."""
     values = {
-        "APP_NAME": "TradeLab",
+        "APP_NAME": "QuantDeck",
         "SYMBOLS": "EURUSD",
         "DEFAULT_TIMEFRAME": "M15",
         "SYNC_TIMEFRAMES": "M15,H1,H4",
@@ -200,7 +200,7 @@ class TestBacktestCLIExecution:
         ])
         assert code == EXIT_OK
         out_bt = capsys.readouterr().out
-        assert "TradeLab Backtest" in out_bt or "BACKTEST SUMMARY" in out_bt
+        assert "QuantDeck Backtest" in out_bt or "BACKTEST SUMMARY" in out_bt
         assert "EURUSD" in out_bt
 
         # 2. List backtests
@@ -218,7 +218,7 @@ class TestBacktestCLIExecution:
         code = run(["--env-file", str(env), "backtest-report", run_uuid])
         assert code == EXIT_OK
         out_rep = capsys.readouterr().out
-        assert "TradeLab Backtest" in out_rep or "PERFORMANCE" in out_rep
+        assert "QuantDeck Backtest" in out_rep or "PERFORMANCE" in out_rep
 
         # 4. View backtest trades
         code = run(["--env-file", str(env), "backtest-trades", run_uuid])

@@ -46,7 +46,7 @@ from app.backtest.replay import replay_symbol
 from app.backtest.settings import BacktestSettings
 from app.config import Config
 from app.database.repositories import Repositories
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.logging_config import get_logger
 from app.mt5.symbols import SymbolService
 from app.services.signal_service import bars_to_load
@@ -140,7 +140,7 @@ class BacktestService:
         end_utc = ensure_utc(end)
 
         if end_utc <= start_utc:
-            raise TradeLabError(
+            raise QuantDeckError(
                 f"Backtest start date ({start_utc:%Y-%m-%d}) must be before end date ({end_utc:%Y-%m-%d})."
             )
 

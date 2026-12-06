@@ -1,8 +1,8 @@
-# TradeLab — Production Ready Local MT5 Quantitative Signal System (Phases 1–6)
+# QuantDeck — Production Ready Local MT5 Quantitative Signal System (Phases 1–6)
 
 **Real MetaTrader 5 market data, deterministic technical engine, tick-accurate backtesting, walk-forward statistical learning, live signal monitoring, and local graphical trading dashboard.**
 
-TradeLab is a private, local quantitative trading-research and decision-support system.
+QuantDeck is a private, local quantitative trading-research and decision-support system.
 
 * **Phase 1** is the foundation: connect to a real, locally installed MetaTrader 5 terminal, download **real** broker market data, validate it, and store it in a local SQLite database.
 * **Phase 2** is the deterministic analysis engine: real indicators, trend, momentum, volatility, market structure, support/resistance and multi-timeframe context, feeding a rule-based strategy that produces `BUY` / `SELL` / `WAIT` decisions with entry, stop, target and a full explanation.
@@ -12,7 +12,7 @@ TradeLab is a private, local quantitative trading-research and decision-support 
 * **Phase 6** is the visual user experience and desktop dashboard layer: a native institutional desktop terminal (`python main.py dashboard`) built with Tkinter/ttk in an institutional dark navy (`#070D1E`) and emerald green (`#10B981`) theme, plus an optional standalone browser-based Streamlit dashboard (`streamlit run ui/dashboard.py`). Features 10 operational views, asynchronous task dispatching, client-side risk sizing, and strict zero-order execution safeguards.
 
 > [!IMPORTANT]
-> **TradeLab never executes live trades.** There is NO order placement, modification, or closing anywhere in the codebase. All live MT5 order-execution APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`) are completely absent and forbidden by architectural design. TradeLab is strictly an informational decision-support and analysis tool; all execution decisions remain 100% manual.
+> **QuantDeck never executes live trades.** There is NO order placement, modification, or closing anywhere in the codebase. All live MT5 order-execution APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`) are completely absent and forbidden by architectural design. QuantDeck is strictly an informational decision-support and analysis tool; all execution decisions remain 100% manual.
 
 ---
 
@@ -70,7 +70,7 @@ Phase 1 delivers a reliable, real market-data pipeline:
 
 Guarantees:
 
-* **Real data only.** Prices, volumes and spreads come from MT5. TradeLab never
+* **Real data only.** Prices, volumes and spreads come from MT5. QuantDeck never
   generates, simulates, interpolates, fills or clamps a market value.
 * **Idempotent.** Running any command twice cannot duplicate or corrupt data.
 * **UTC everywhere.** Storage, logs and in-memory timestamps are UTC.
@@ -86,7 +86,7 @@ Guarantees:
 | MetaTrader 5 terminal | Installed and logged in to a broker account |
 | Python | 3.11 or newer — see the note below on which version Windows will let load MT5 |
 | Disk | A few MB for code, plus the SQLite file (grows with history depth) |
-| Network | Required by the MT5 terminal, not by TradeLab |
+| Network | Required by the MT5 terminal, not by QuantDeck |
 
 No VPS, no paid hosting and no cloud account is needed.
 
@@ -97,10 +97,10 @@ No VPS, no paid hosting and no cloud account is needed.
 1. Install the **MetaTrader 5** terminal from your broker, or the generic build
    from <https://www.metatrader5.com/en/download>.
 2. Launch it and log in to an account (a demo account is fine).
-3. Leave the terminal running. TradeLab connects to an already-running terminal;
+3. Leave the terminal running. QuantDeck connects to an already-running terminal;
    it does not need to be the foreground window.
 
-TradeLab only *reads* data, so it never places orders and does not depend on the
+QuantDeck only *reads* data, so it never places orders and does not depend on the
 terminal's "Algo Trading" setting. (That setting matters only if a later phase
 were to execute trades, which Phase 1 explicitly does not do.)
 The default install location is usually:
@@ -118,7 +118,7 @@ auto-discovery picks the wrong terminal (common when several are installed).
 ## 4. Python installation
 
 Any Python 3.11 or newer works *in principle*, but on Windows which one you must
-use is decided by a system policy, not by TradeLab. `MetaTrader5` ships a compiled
+use is decided by a system policy, not by QuantDeck. `MetaTrader5` ships a compiled
 native extension built separately for **every Python release**, and Windows
 code-integrity policies (Smart App Control, WDAC, AppLocker) judge each of those
 files on its own reputation. A brand-new release's wheel can therefore be blocked
@@ -157,7 +157,7 @@ From the project root, one command creates the environment, picks a Python that
 can actually load MetaTrader5, and installs the dependencies:
 
 ```powershell
-cd D:\Antigravity\TradeLab
+cd D:\Antigravity\QuantDeck
 powershell -ExecutionPolicy Bypass -File scripts\create_venv.ps1
 ```
 
@@ -183,12 +183,12 @@ py -3.13 -m venv .venv
 > versions installed, `python` resolves to whichever one the *last installer*
 > registered, which is often the newest release — the one whose MetaTrader5 build
 > Windows is least likely to trust. The result is an environment where everything
-> installs cleanly and `import MetaTrader5` fails, which looks like a TradeLab bug
+> installs cleanly and `import MetaTrader5` fails, which looks like a QuantDeck bug
 > and is not one. Check what a bare `python` would pick with `py -0p`, and always
 > name the version explicitly (`py -3.13 -m venv .venv`) or use the script above.
 >
 > The same trap applies to the **Shell** integration and to any new terminal: if
-> TradeLab reports `MT5 Connection: FAILED` with an import error, run
+> QuantDeck reports `MT5 Connection: FAILED` with an import error, run
 > `.\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"` first. If it
 > does not print a path inside `.venv`, the wrong interpreter is running and no
 > amount of reinstalling will help.
@@ -237,14 +237,14 @@ Copy-Item .env.example .env
 
 | Key | Default | Meaning |
 |---|---|---|
-| `APP_NAME` | `TradeLab` | Display name |
+| `APP_NAME` | `QuantDeck` | Display name |
 | `MT5_PATH` | *(empty)* | Path to `terminal64.exe`. Empty = auto-discover |
 | `MT5_LOGIN` | *(empty)* | Account number (optional) |
 | `MT5_PASSWORD` | *(empty)* | Password (optional) |
 | `MT5_SERVER` | *(empty)* | Broker server name (optional) |
 | `MT5_TIMEOUT_MS` | `60000` | How long `initialize()` waits for the terminal |
-| `DATABASE_PATH` | `data/tradelab.db` | SQLite file |
-| `LOG_PATH` | `logs/tradelab.log` | Log file |
+| `DATABASE_PATH` | `data/quantdeck.db` | SQLite file |
+| `LOG_PATH` | `logs/quantdeck.log` | Log file |
 | `DEFAULT_TIMEFRAME` | `M15` | Default timeframe for single-timeframe commands |
 | `SYNC_TIMEFRAMES` | `M15,H1,H4` | Timeframes fetched by `sync-history` |
 | `HISTORY_DAYS` | `365` | Days requested when a symbol/timeframe has no stored data |
@@ -268,7 +268,7 @@ Notes:
 
 ### Already-logged-in terminal (simplest)
 
-Leave `MT5_PATH`, `MT5_LOGIN`, `MT5_PASSWORD` and `MT5_SERVER` empty. TradeLab
+Leave `MT5_PATH`, `MT5_LOGIN`, `MT5_PASSWORD` and `MT5_SERVER` empty. QuantDeck
 attaches to the running terminal and uses whatever account it is logged into.
 
 ### Explicit credentials
@@ -289,7 +289,7 @@ exactly (for example `MetaQuotes-Demo`).
 ### Symbols in Market Watch
 
 A symbol must exist at the broker to be usable. If it exists but is hidden from
-Market Watch, TradeLab calls `mt5.symbol_select(symbol, True)` and checks the
+Market Watch, QuantDeck calls `mt5.symbol_select(symbol, True)` and checks the
 result. You do not need to click anything.
 
 ---
@@ -305,7 +305,7 @@ python main.py sync-history
 ### `health`
 
 ```text
-TradeLab Health Check
+QuantDeck Health Check
 =====================
 Checked At:          2026-10-08 09:15:02 UTC
 MT5 Connection:      OK
@@ -316,7 +316,7 @@ Account:             113801072 (DEMO, USD, 1:100)
 Trade Mode:          DEMO
 ...
 Database:            OK
-Database Path:       D:\Antigravity\TradeLab\data\tradelab.db
+Database Path:       D:\Antigravity\QuantDeck\data\quantdeck.db
 Schema Version:      1
 Integrity Check:     ok
 ...
@@ -340,7 +340,7 @@ XAUUSD         Gold vs US Dollar                         2         0.01
 Validated: 4/4 configured symbol(s).
 ```
 
-If a symbol is missing, TradeLab reports it and lists close matches. It **never**
+If a symbol is missing, QuantDeck reports it and lists close matches. It **never**
 silently substitutes a different symbol — for example it will tell you the broker
 calls it `EURUSDm` rather than quietly switching to it.
 
@@ -441,7 +441,7 @@ forming is not used and is not a fault. See requirement 11 in section 20.
 | Code | Meaning |
 |---|---|
 | `0` | Success |
-| `1` | Unexpected error (details in `logs/tradelab.log`) |
+| `1` | Unexpected error (details in `logs/quantdeck.log`) |
 | `2` | Configuration problem |
 | `3` | MT5 problem (not installed, not running, not logged in, bad symbol) |
 | `4` | Database problem |
@@ -512,7 +512,7 @@ Audit trail so later phases can judge whether data is trustworthy.
 * A `failed` run still records the rows that were already committed before the
   failure, so the audit row always matches what is actually in `candles`.
 * `rows_inserted` / `rows_updated` are read from SQLite's own change counter, not
-  from the number of rows TradeLab tried to write.
+  from the number of rows QuantDeck tried to write.
 
 ### `schema_info`
 
@@ -535,7 +535,7 @@ of the array, with its values so far. Consequences:
 
 * The newest stored candle for a symbol/timeframe **may be provisional** — it can
   still change until its period ends.
-* TradeLab never pretends otherwise: the next `sync-history` re-fetches that bar
+* QuantDeck never pretends otherwise: the next `sync-history` re-fetches that bar
   (the window starts *at* the newest stored timestamp) and updates it, which is
   exactly what turns a provisional close into the final one.
 * Phase 1 stores candles as retrieved and does **not** add a closed/forming flag —
@@ -604,7 +604,7 @@ are still printed in full, with the number of days they appeared on.
 
 The remaining conservatism is unchanged and deliberate: public holidays,
 broker-specific maintenance windows and unusual session times are **not** assumed,
-so those periods are still reported as *unexpected* — TradeLab would rather show
+so those periods are still reported as *unexpected* — QuantDeck would rather show
 you a gap that turns out to be a holiday than hide a real hole. Only intervals
 *between* stored candles are examined; the region before the first and after the
 last stored candle is outside the known range.
@@ -616,7 +616,7 @@ than guessed at.
 **MT5 gives broker server time, not UTC.** This was measured against a live
 terminal, not assumed: every epoch MT5 returns (`symbol_info_tick`,
 `copy_rates_from_pos`, `copy_rates_range`) is the *terminal's* wall clock, which
-for FX brokers is broker server time (MetaQuotes-Demo runs at GMT+3). TradeLab
+for FX brokers is broker server time (MetaQuotes-Demo runs at GMT+3). QuantDeck
 therefore:
 
 1. measures the terminal's lead over UTC from the newest `M1` bar
@@ -630,7 +630,7 @@ therefore:
 `MT5_SERVER_UTC_OFFSET` overrides the measurement, in minutes (`180` for GMT+3,
 `-300` for GMT-5). Set it explicitly if you sync while the market is closed: bar
 times alone cannot distinguish "the broker clock is ahead" from "the market has
-been closed for that long", and TradeLab refuses to guess rather than mis-stamp
+been closed for that long", and QuantDeck refuses to guess rather than mis-stamp
 every candle.
 
 **Date arguments must stay timezone-aware.** Measured behaviour: MT5 uses an
@@ -639,11 +639,11 @@ OS timezone first. Stripping the tzinfo silently shifts the requested window by
 the machine's own UTC offset, so `_mt5_argument()` deliberately keeps it aware.
 
 **Known limitation — DST.** The server clock moves by an hour at DST transitions.
-TradeLab measures the offset of the *current* period, so bars on the other side of
+QuantDeck measures the offset of the *current* period, so bars on the other side of
 a transition can be up to one hour out. Serving exact historical UTC would require
 modelling the broker's own timezone rules, which Phase 1 does not guess at.
 
-**Logging (requirement 23).** Both console and `logs/tradelab.log`, with UTC
+**Logging (requirement 23).** Both console and `logs/quantdeck.log`, with UTC
 timestamps. The console gets one readable line per event while the log file keeps
 full tracebacks (requirement 24). A redaction filter scrubs any configured secret
 from every record as a second line of defence on top of never logging
@@ -695,14 +695,14 @@ python scripts/test_mt5_connection.py
 * Is the terminal installed? Check `C:\Program Files\MetaTrader 5\terminal64.exe`.
 * Is it running? Start it and log in.
 * Several terminals installed? Set `MT5_PATH` to the exact executable.
-* Check `logs/tradelab.log`; the real MT5 error code and message are recorded there.
+* Check `logs/quantdeck.log`; the real MT5 error code and message are recorded there.
 
 ### `DLL load failed while importing _core: An Application Control policy has blocked this file`
 
 The `MetaTrader5` package is installed but its native extension cannot load
 because a Windows code-integrity policy is blocking it — typically **Smart App
 Control** (Windows 11) or a WDAC/AppLocker rule. This is a machine policy, not a
-TradeLab bug.
+QuantDeck bug.
 
 Check the state:
 
@@ -737,9 +737,9 @@ Other options (both are your decision):
 * Turn off Smart App Control under **Windows Security → App & browser control →
   Smart App Control**. This is a **one-way** setting: re-enabling it requires
   reinstalling Windows.
-* Run TradeLab on a machine where the policy permits the extension.
+* Run QuantDeck on a machine where the policy permits the extension.
 
-TradeLab detects this case specifically and says so in the error message.
+QuantDeck detects this case specifically and says so in the error message.
 
 ### `Windows Security: Part of this app has been blocked` notification
 
@@ -761,7 +761,7 @@ Get-ChildItem .\.venv\Lib\site-packages\MetaTrader5\_core*.pyd | Select-Object N
 py -3.14 -c "import importlib.util as u; s=u.find_spec('MetaTrader5'); print(s.origin if s else 'NOT INSTALLED')"
 ```
 
-A correct TradeLab environment contains **`_core.cp313-win_amd64.pyd`** and reports
+A correct QuantDeck environment contains **`_core.cp313-win_amd64.pyd`** and reports
 `NOT INSTALLED` for 3.14. In that state the notification cannot recur, because
 nothing on the machine has a 3.14 build of MetaTrader5 to load.
 
@@ -803,10 +803,10 @@ for the account.
 ### Insufficient history
 
 MT5 returns fewer bars than requested, or none. This is normal: free demo servers
-often keep limited depth (sometimes only a few weeks for `M1`). TradeLab logs
+often keep limited depth (sometimes only a few weeks for `M1`). QuantDeck logs
 `MT5 returned no candles for ... The broker may not keep history that far back.`
 and records an `empty` sync run. Reduce `HISTORY_DAYS`, or use a broker with more
-history. TradeLab never invents the missing bars.
+history. QuantDeck never invents the missing bars.
 
 ### Connection failure / no data
 
@@ -815,7 +815,7 @@ history. TradeLab never invents the missing bars.
 * Market closed? Forex is closed from roughly Friday 20:00–22:00 UTC until Sunday
   21:00–22:00 UTC (MetaQuotes-Demo's measured schedule; see the gap-detection
   assumptions in section 11). Weekends are not data corruption.
-* Check `logs/tradelab.log` for the MT5 error code and message.
+* Check `logs/quantdeck.log` for the MT5 error code and message.
 
 ### Unexpected gaps reported
 
@@ -825,7 +825,7 @@ missing data. Only the last group needs investigating.
 
 The report is designed to be *short*. If it is not, the assumption is wrong
 rather than the data: widen the weekend window, or check whether the instrument
-has a session schedule TradeLab does not know about. The recurring-break rule
+has a session schedule QuantDeck does not know about. The recurring-break rule
 catches a daily instrument break automatically once five days of data exist.
 
 A typical remaining list is public holidays (the report does not assume any),
@@ -851,9 +851,9 @@ keeps a monitoring loop's bars fresh automatically.
 ### Database problems
 
 * `Database: FAILED` — check the log for the SQLite error.
-* The database is a single file; back it up by copying `data/tradelab.db` while
+* The database is a single file; back it up by copying `data/quantdeck.db` while
   the app is not running.
-* To rebuild from scratch, delete `data/tradelab.db` (and any `-wal`/`-shm`
+* To rebuild from scratch, delete `data/quantdeck.db` (and any `-wal`/`-shm`
   sidecars) and run `python scripts/init_database.py`, then `sync-history`.
 
 ---
@@ -877,7 +877,7 @@ If you paste credentials into a chat, ticket or commit, rotate them.
 ## 15. Project layout
 
 ```text
-tradelab/
+quantdeck/
 ├── app/
 │   ├── config.py            # .env loading + validation
 │   ├── errors.py            # exception hierarchy (and CLI exit codes)
@@ -919,7 +919,7 @@ tradelab/
 │   └── test_mt5_connection.py   # live MT5 PASS/FAIL verification
 ├── tests/                   # pytest suite
 ├── data/                    # SQLite database (gitignored)
-├── logs/                    # tradelab.log (gitignored)
+├── logs/                    # quantdeck.log (gitignored)
 ├── main.py                  # CLI entry point
 ├── pytest.ini
 ├── requirements.txt
@@ -941,7 +941,7 @@ SQLite at all, and `signals.context_json` already holds everything the decision 
   blocked. `3.13.15` is verified working here; `3.14.6` was blocked. See
   Troubleshooting for the 30-second check.
 * **Historical timestamps can be one hour out across a DST transition**, because
-  the broker's server clock moves and TradeLab measures the offset of the current
+  the broker's server clock moves and QuantDeck measures the offset of the current
   period. Exact historical UTC needs the broker's own timezone rules, which Phase
   1 does not guess at. `MT5_SERVER_UTC_OFFSET` pins the value if you need it.
 * **Non-FX instruments show many "unexpected" gaps.** Gold and indices have daily
@@ -964,7 +964,7 @@ SQLite at all, and `signals.context_json` already holds everything the decision 
   timeframes). Memory stays flat, but consider narrowing `SYMBOLS`,
   `SYNC_TIMEFRAMES` or `HISTORY_DAYS` if you do not need that resolution.
 * **Broker history depth limits what you get.** Many demo servers keep only a few
-  weeks of `M1`. Requesting 365 days is not an error — TradeLab records an `empty`
+  weeks of `M1`. Requesting 365 days is not an error — QuantDeck records an `empty`
   sync run and logs a warning for the windows the broker has no data for. It
   never invents the missing bars.
 * **No broker-side validation of spread/volume semantics.** `spread` is stored in
@@ -1494,7 +1494,7 @@ exactly what was known at signal time even after the candle history is extended.
 
 ## 26. Phase 5: Production Readiness & Live Signal Monitoring
 
-Phase 5 completes TradeLab by unifying the components from Phases 1–4 into an integrated, locally operated production monitoring and manual decision-support system:
+Phase 5 completes QuantDeck by unifying the components from Phases 1–4 into an integrated, locally operated production monitoring and manual decision-support system:
 
 1. **Local Operation**: Operates 100% locally on Windows 11 with Python 3.13 and MetaTrader 5. No cloud services, no mandatory web servers, and no paid third-party AI APIs.
 2. **Reliable Live Monitoring Loop**: Polls market data on configurable intervals, detects closed-candle boundaries with strict synchronization, evaluates strategy conditions, records signals, and updates outcomes.
@@ -1535,7 +1535,7 @@ The preflight audit verifies:
 
 ## 29. Phase 5: Closed-Candle Boundary Synchronization
 
-TradeLab never generates signals on forming, unclosed bars:
+QuantDeck never generates signals on forming, unclosed bars:
 
 - **Strict Boundary Check**: A candle with open timestamp $T$ and duration $\Delta$ is closed only when $T + \Delta \le \text{now}_{\text{UTC}}$.
 - **In-Memory Tracking**: `MonitoringService` seeds its memory from the local database on startup (`_last_processed_timestamps`) to guarantee that application restarts never duplicate signals.
@@ -1545,7 +1545,7 @@ TradeLab never generates signals on forming, unclosed bars:
 
 ## 30. Phase 5: Risk & Manual Decision Support Calculator
 
-When evaluating a signal for manual execution in MetaTrader 5, TradeLab provides real-time risk assessment and position sizing:
+When evaluating a signal for manual execution in MetaTrader 5, QuantDeck provides real-time risk assessment and position sizing:
 
 ```bash
 # Calculate sizing based on fixed lots
@@ -1594,7 +1594,7 @@ python main.py signal <SIGNAL_UUID> --lots 0.25
 
 ## 32. Phase 6: Local Trading Dashboard & Visual Controls
 
-Phase 6 introduces a unified graphical user interface for TradeLab, designed as a desktop-native trading decision-support terminal.
+Phase 6 introduces a unified graphical user interface for QuantDeck, designed as a desktop-native trading decision-support terminal.
 
 ### Architecture and Design Principles
 1. **Local-First & Zero Extra Core Dependencies**: Built natively on standard-library `tkinter`/`ttk`. It starts in <50ms without opening external ports or installing heavy web server daemons.

@@ -1,4 +1,4 @@
-"""Single-instance process lockfile management for TradeLab.
+"""Single-instance process lockfile management for QuantDeck.
 
 Prevents concurrent monitor or worker processes from running on the same local
 database and MT5 terminal, preventing race conditions, lock contention, and duplicate
@@ -13,14 +13,14 @@ import time
 from pathlib import Path
 from typing import Any
 
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.logging_config import get_logger
 
 logger = get_logger(__name__)
 
 
-class LockAcquisitionError(TradeLabError):
-    """Raised when another instance of TradeLab holds the lockfile."""
+class LockAcquisitionError(QuantDeckError):
+    """Raised when another instance of QuantDeck holds the lockfile."""
 
 
 ProcessLockError = LockAcquisitionError
@@ -31,7 +31,7 @@ class ProcessLock:
 
     Usage::
 
-        with ProcessLock(Path("data/tradelab.lock")):
+        with ProcessLock(Path("data/quantdeck.lock")):
             monitor.run()
     """
 
@@ -54,7 +54,7 @@ class ProcessLock:
 
                 if self._is_pid_alive(pid):
                     raise LockAcquisitionError(
-                        f"Another TradeLab process (PID {pid}) holds the lockfile at {self.lock_path}. "
+                        f"Another QuantDeck process (PID {pid}) holds the lockfile at {self.lock_path}. "
                         "Only one monitor instance may run at a time."
                     )
                 else:

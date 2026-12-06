@@ -24,7 +24,7 @@ from typing import Any, Callable, Sequence
 from app.config import Config
 from app.database.connection import Database
 from app.database.repositories import Repositories
-from app.errors import MT5ConnectionError, TradeLabError
+from app.errors import MT5ConnectionError, QuantDeckError
 from app.logging_config import get_logger
 from app.monitoring.lock import ProcessLock
 from app.mt5.connection import MT5_AVAILABLE, MT5Connection
@@ -78,7 +78,7 @@ class MonitoringService:
 
         self.stats = MonitorStats()
         self._stop_requested = False
-        self._lock_path = self.config.database_path.parent / "tradelab.lock"
+        self._lock_path = self.config.database_path.parent / "quantdeck.lock"
 
         # Signal service
         self.signal_settings = config.signal
@@ -109,7 +109,7 @@ class MonitoringService:
             self._seed_processed_memory(active_symbols)
 
             logger.info(
-                "Starting TradeLab monitor loop on %d symbols: %s (timeframe=%s, interval=%.1fs)",
+                "Starting QuantDeck monitor loop on %d symbols: %s (timeframe=%s, interval=%.1fs)",
                 len(active_symbols),
                 ", ".join(active_symbols),
                 self.signal_settings.signal_timeframe,

@@ -25,7 +25,7 @@ from tests.conftest import MONDAY_MIDNIGHT, candle_series, ts
 # ---------------------------------------------------------------------------
 class TestDatabaseCreation:
     def test_file_and_schema_are_created(self, tmp_path: Path) -> None:
-        path = tmp_path / "nested" / "tradelab.db"
+        path = tmp_path / "nested" / "quantdeck.db"
         assert not path.exists()
 
         db = Database(path)
@@ -39,7 +39,7 @@ class TestDatabaseCreation:
         db.close()
 
     def test_schema_creation_is_idempotent(self, tmp_path: Path) -> None:
-        db = Database(tmp_path / "tradelab.db")
+        db = Database(tmp_path / "quantdeck.db")
         db.connect()
         create_schema(db)
         create_schema(db)  # must not raise
@@ -47,7 +47,7 @@ class TestDatabaseCreation:
         db.close()
 
     def test_records_survive_reopening(self, tmp_path: Path) -> None:
-        path = tmp_path / "tradelab.db"
+        path = tmp_path / "quantdeck.db"
         with Database(path) as db:
             create_schema(db)
             Repositories.create(db).candles.upsert_many(

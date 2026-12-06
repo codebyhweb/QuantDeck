@@ -27,7 +27,7 @@ _MT5_DEPENDENT_CODES = {EXIT_OK, EXIT_MT5, EXIT_ERROR, EXIT_DATABASE}
 
 def write_env_file(tmp_path: Path, **overrides: str) -> Path:
     values = {
-        "APP_NAME": "TradeLab",
+        "APP_NAME": "QuantDeck",
         "SYMBOLS": "EURUSD,GBPUSD",
         "DATABASE_PATH": str(tmp_path / "cli.db"),
         "LOG_PATH": str(tmp_path / "cli.log"),
@@ -58,7 +58,7 @@ class TestConfigurationFailures:
         self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:
         env_file = tmp_path / ".env"
-        env_file.write_text("APP_NAME=TradeLab\n", encoding="utf-8")
+        env_file.write_text("APP_NAME=QuantDeck\n", encoding="utf-8")
 
         exit_code = run(["db-status", "--env-file", str(env_file)])
 
@@ -372,10 +372,10 @@ class TestDependencyGuard:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
-            main, "REQUIRED_PACKAGES", ("dotenv", "tradelab-package-that-does-not-exist")
+            main, "REQUIRED_PACKAGES", ("dotenv", "quantdeck-package-that-does-not-exist")
         )
 
-        assert main._missing_packages() == ["tradelab-package-that-does-not-exist"]
+        assert main._missing_packages() == ["quantdeck-package-that-does-not-exist"]
 
     def test_metatrader5_is_not_required(self) -> None:
         # app.mt5.connection guards its import on purpose, so commands that never

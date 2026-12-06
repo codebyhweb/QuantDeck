@@ -17,7 +17,7 @@ from datetime import timedelta
 
 import pytest
 
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.mt5.connection import MT5_AVAILABLE, MT5_IMPORT_ERROR, MT5Connection
 from app.mt5.market_data import MarketDataService
 from app.mt5.symbols import SymbolService
@@ -41,11 +41,11 @@ def connection(tmp_path_factory):
     conn = MT5Connection(config)
     try:
         conn.initialize()
-    except TradeLabError as exc:  # no terminal, not logged in, blocked DLL...
+    except QuantDeckError as exc:  # no terminal, not logged in, blocked DLL...
         pytest.skip(f"MT5 terminal unavailable: {exc}")
     try:
         conn.require_connected()
-    except TradeLabError as exc:
+    except QuantDeckError as exc:
         conn.shutdown()
         pytest.skip(f"MT5 terminal not usable: {exc}")
     yield conn
@@ -127,7 +127,7 @@ class TestRealMarketData:
         )
         assert not frame.empty, "the broker should have M15 history for the last three days"
 
-        # Real candles must survive TradeLab's own validation unchanged.
+        # Real candles must survive QuantDeck's own validation unchanged.
         records = [
             {
                 "timestamp": row.timestamp.to_pydatetime(),

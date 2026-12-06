@@ -35,21 +35,21 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.signals.settings import StrategySettings
 
 #: Columns that must exist before any indicator can be calculated.
 REQUIRED_COLUMNS: tuple[str, ...] = ("timestamp", "open", "high", "low", "close")
 
 
-class InsufficientDataError(TradeLabError):
+class InsufficientDataError(QuantDeckError):
     """Raised when a frame is too small for the configured indicator periods.
 
-    Deliberately a :class:`~app.errors.TradeLabError` rather than a bare
-    ``ValueError``: the CLI catches TradeLab errors and prints one readable line,
+    Deliberately a :class:`~app.errors.QuantDeckError` rather than a bare
+    ``ValueError``: the CLI catches QuantDeck errors and prints one readable line,
     while anything else is reported as an unexpected crash with a traceback. A
     missing-history problem is an ordinary, expected condition - the usual answer
-    is "run sync-history" - so it must not look like a bug in TradeLab.
+    is "run sync-history" - so it must not look like a bug in QuantDeck.
     """
 
 

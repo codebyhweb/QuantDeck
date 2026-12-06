@@ -1,8 +1,8 @@
-"""SQLite schema for TradeLab.
+"""SQLite schema for QuantDeck.
 
 Phase-1 tables:
 
-``market_symbols``  one row per broker symbol TradeLab knows about
+``market_symbols``  one row per broker symbol QuantDeck knows about
 ``candles``         historical OHLCV, unique per (symbol, timeframe, timestamp)
 ``market_ticks``    real-time tick snapshots (see the note below)
 ``data_sync_runs``  audit trail for every synchronization attempt

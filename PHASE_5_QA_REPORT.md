@@ -1,8 +1,8 @@
-# TradeLab Phase 5 — Production Readiness, Live Signal Monitoring, Decision Support & Final System Integration QA Report
+# QuantDeck Phase 5 — Production Readiness, Live Signal Monitoring, Decision Support & Final System Integration QA Report
 
 **Audit Date:** 2026-10-26  
 **Auditor:** Principal Python Engineer, Quantitative Trading Systems Architect & Production-Readiness Auditor  
-**Application:** TradeLab  
+**Application:** QuantDeck  
 **Version:** 5.0.0 (Phase 5 Completion)  
 **Overall Status:** **PASS (100% REGRESSION & PHASE 5 ACCEPTANCE MET)**  
 **Readiness Verdict:** **APPROVED FOR CONTROLLED MANUAL SIGNAL MONITORING** (Automated order placement is absent and strictly forbidden by architectural design)
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary
 
-Phase 5 represents the final phase of TradeLab, uniting the foundational infrastructure from Phase 1 (MT5 connectivity, candle synchronization, and SQLite storage), Phase 2 (deterministic technical analysis, multi-timeframe trend alignment, and rule-based signal generation), Phase 3 (chronological simulation, conservative execution mechanics, and institutional backtesting analytics), and Phase 4 (point-in-time immutable feature snapshots, pure NumPy statistical calibration, and walk-forward lifecycle governance) into a complete, locally operated production signal monitoring and manual decision-support platform.
+Phase 5 represents the final phase of QuantDeck, uniting the foundational infrastructure from Phase 1 (MT5 connectivity, candle synchronization, and SQLite storage), Phase 2 (deterministic technical analysis, multi-timeframe trend alignment, and rule-based signal generation), Phase 3 (chronological simulation, conservative execution mechanics, and institutional backtesting analytics), and Phase 4 (point-in-time immutable feature snapshots, pure NumPy statistical calibration, and walk-forward lifecycle governance) into a complete, locally operated production signal monitoring and manual decision-support platform.
 
 ### Key Audit & Production Verification Findings:
 1. **Live Signal Monitoring Loop Operational:**
@@ -25,7 +25,7 @@ Phase 5 represents the final phase of TradeLab, uniting the foundational infrast
 5. **System Preflight Auditing:**
    A 7-point preflight verification service (`PreflightService`) validates Python runtime (3.11+), disk space availability (>100MB), database schema version 4 integrity (all 15 tables validated via `PRAGMA integrity_check`), source code order-execution safety, statistical learning model status, and live MT5 terminal/broker connectivity.
 6. **Zero Live Order Execution Enforcement:**
-   A comprehensive static codebase audit and dynamic mock tests confirmed that zero live order placement, modification, or cancellation APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`) exist in any production path. TradeLab is strictly an informational manual decision-support tool.
+   A comprehensive static codebase audit and dynamic mock tests confirmed that zero live order placement, modification, or cancellation APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`) exist in any production path. QuantDeck is strictly an informational manual decision-support tool.
 7. **Flawless Test Suite:**
    Across all 30 test modules, 809 unit, integration, and regression tests passed cleanly, with 1 live terminal test skipped as designed (0 failed, 0 errors).
 
@@ -33,7 +33,7 @@ Phase 5 represents the final phase of TradeLab, uniting the foundational infrast
 
 ## 2. Final Architecture and Processing Flow
 
-TradeLab operates strictly as a local single-node architecture running on Windows with Python 3.13 and MetaTrader 5:
+QuantDeck operates strictly as a local single-node architecture running on Windows with Python 3.13 and MetaTrader 5:
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
         MT5[MT5 Terminal IPC]
     end
 
-    subgraph CoreMonitoring [TradeLab Phase 5 Monitoring Engine]
+    subgraph CoreMonitoring [QuantDeck Phase 5 Monitoring Engine]
         Lock[ProcessLock data/monitor.lock] --> Init[MonitoringService Init]
         Init --> Preflight[Preflight Audit]
         Preflight --> SyncLoop[Market Polling Loop]
@@ -55,11 +55,11 @@ flowchart TD
     end
 
     subgraph Storage [Local SQLite Storage]
-        DB[(data/tradelab.db - Schema v4)]
+        DB[(data/quantdeck.db - Schema v4)]
     end
 
     subgraph DecisionSupport [Operator Manual Decision Support]
-        CLI[TradeLab CLI Interface]
+        CLI[QuantDeck CLI Interface]
         RiskCalc[Risk & Position Calculator]
         Reports[Performance Analytics & Reporting]
         HumanTrader([Human Trader Manual Execution in MT5])
@@ -99,10 +99,10 @@ flowchart TD
 
 1. **Automated Order Execution**:
    - *Status*: **DELIBERATELY ABSENT BY DESIGN**.
-   - *Rationale*: TradeLab is strictly an informational quantitative signal system. It must never submit live trades.
+   - *Rationale*: QuantDeck is strictly an informational quantitative signal system. It must never submit live trades.
 2. **Cloud Python / Web Frontend**:
    - *Status*: **DELIBERATELY ABSENT BY DESIGN**.
-   - *Rationale*: TradeLab operates 100% locally on Windows 11. No web servers (`flask`, `fastapi`, `django`) or mobile apps exist.
+   - *Rationale*: QuantDeck operates 100% locally on Windows 11. No web servers (`flask`, `fastapi`, `django`) or mobile apps exist.
 3. **Third-Party Paid AI APIs**:
    - *Status*: **DELIBERATELY ABSENT BY DESIGN**.
    - *Rationale*: Adaptive learning operates purely with local NumPy regularized logistic calibration and Wilson score statistics.
@@ -114,7 +114,7 @@ flowchart TD
 ### Installation and Environment Setup
 ```powershell
 # Navigate to repository
-cd D:\Antigravity\TradeLab
+cd D:\Antigravity\QuantDeck
 
 # Activate virtual environment
 .\.venv\Scripts\Activate.ps1
@@ -207,7 +207,7 @@ Output:
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
-rootdir: D:\Antigravity\TradeLab
+rootdir: D:\Antigravity\QuantDeck
 configfile: pytest.ini
 testpaths: tests
 collected 810 items
@@ -317,7 +317,7 @@ tests\test_symbols.py .................................                  [100%]
 3. **Calibrated Probability Bounds:**
    Pure NumPy logistic calibrator outputs 95% Wilson confidence intervals.
 4. **Baseline Fallback:**
-   When no active model is promoted or an artifact is missing/corrupted, TradeLab seamlessly falls back to the deterministic Phase 2 baseline strategy, printing explicit disclaimer warnings.
+   When no active model is promoted or an artifact is missing/corrupted, QuantDeck seamlessly falls back to the deterministic Phase 2 baseline strategy, printing explicit disclaimer warnings.
 
 ---
 
@@ -349,7 +349,7 @@ tests\test_symbols.py .................................                  [100%]
 3. **Process Lockfile Overhead:**
    Lockfile acquisition and Windows PID validation execute in <5ms.
 4. **Database File Size:**
-   Current database `data/tradelab.db` size is 148.9 MB containing 888,937 verified historical candles across 4 symbols (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) and 3 timeframes (`M15`, `H1`, `H4`).
+   Current database `data/quantdeck.db` size is 148.9 MB containing 888,937 verified historical candles across 4 symbols (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) and 3 timeframes (`M15`, `H1`, `H4`).
 
 ---
 
@@ -358,7 +358,7 @@ tests\test_symbols.py .................................                  [100%]
 1. **Credentials Management:**
    Broker account credentials (`MT5_LOGIN`, `MT5_PASSWORD`, `MT5_SERVER`) are loaded strictly from the local `.env` file via `python-dotenv`. Credentials are masked from all console output and logs.
 2. **No External Network Dependencies:**
-   TradeLab initiates zero external HTTP/HTTPS requests. No third-party servers, cloud databases, or web telemetry services are contacted.
+   QuantDeck initiates zero external HTTP/HTTPS requests. No third-party servers, cloud databases, or web telemetry services are contacted.
 3. **Safe Model Deserialization:**
    Model artifacts are stored in pure JSON format (`.json`), preventing arbitrary code execution vulnerabilities associated with Python `pickle`.
 
@@ -408,13 +408,13 @@ tests\test_symbols.py .................................                  [100%]
 3. **Adhere to Risk Limits:**
    Never risk more than 1–2% of account equity per signal. Use `python main.py signal <SYMBOL> --risk-pct 1.0` to verify broker-constrained lot sizing before entering any manual order in MetaTrader 5.
 4. **Regular Database Backups:**
-   Periodically backup `data/tradelab.db` while TradeLab is stopped.
+   Periodically backup `data/quantdeck.db` while QuantDeck is stopped.
 
 ---
 
 ## Final Acceptance Verdict
 
-TradeLab Phase 5 meets all functional, architectural, safety, and statistical requirements:
+QuantDeck Phase 5 meets all functional, architectural, safety, and statistical requirements:
 - **Core Monitoring & Signal Pipeline**: Operational and verified.
 - **Closed-Candle Boundary Enforcement**: Verified.
 - **Signal Deduplication & Immutability**: Verified.

@@ -14,7 +14,7 @@ from app.config import Config
 from app.database.connection import Database
 from app.database.repositories import Repositories
 from app.database.schema import SCHEMA_VERSION, create_schema, get_schema_version
-from app.errors import DatabaseError, TradeLabError
+from app.errors import DatabaseError, QuantDeckError
 from app.logging_config import get_logger
 from app.mt5.connection import (
     AccountDetails,
@@ -137,7 +137,7 @@ class HealthService:
 
         try:
             self.connection.initialize()
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             fields["mt5_error"] = str(exc)
             logger.error("MT5 initialisation failed: %s", exc)
             return fields
@@ -184,7 +184,7 @@ class HealthService:
                         "Configured symbol(s) not offered by this broker: %s",
                         ", ".join(fields["missing_symbols"]),
                     )
-            except TradeLabError as exc:
+            except QuantDeckError as exc:
                 logger.warning("Could not enumerate broker symbols: %s", exc)
 
         return fields
@@ -215,7 +215,7 @@ class HealthService:
             fields["database_ok"] = fields["integrity"] == "ok"
             if not fields["database_ok"]:
                 fields["database_error"] = f"integrity_check returned {fields['integrity']!r}"
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             fields["database_error"] = str(exc)
             logger.error("Database health check failed: %s", exc)
         except Exception as exc:  # pragma: no cover - unexpected SQLite failure

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""TradeLab command line interface - Phase 1.
+"""QuantDeck command line interface - Phase 1.
 
 Real MT5 market data, stored locally in SQLite. No signals, no predictions and
 no order execution exist anywhere in this program.
@@ -37,7 +37,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # Third-party packages the app modules import unconditionally. Checked before any
 # app.* import so that running under the wrong interpreter produces a readable
 # message instead of a traceback - an easy mistake to make on a machine with
-# several Pythons installed, where only one of them has TradeLab's dependencies.
+# several Pythons installed, where only one of them has QuantDeck's dependencies.
 # MetaTrader5 is deliberately absent: app.mt5.connection guards that import, so
 # commands that do not touch the terminal still work without it.
 REQUIRED_PACKAGES = ("dotenv", "pandas")
@@ -53,7 +53,7 @@ def _missing_packages() -> list[str]:
 _missing = _missing_packages()
 if _missing:
     print(
-        f"TradeLab cannot start: missing packages: {', '.join(_missing)}.",
+        f"QuantDeck cannot start: missing packages: {', '.join(_missing)}.",
         file=sys.stderr,
     )
     print(
@@ -62,7 +62,7 @@ if _missing:
     )
     print(f"Path        : {sys.executable}", file=sys.stderr)
     print(
-        "TradeLab's dependencies live in the project virtual environment. Run:\n"
+        "QuantDeck's dependencies live in the project virtual environment. Run:\n"
         "    .\\.venv\\Scripts\\python.exe main.py health\n"
         "See README section 5 if that environment does not exist yet; "
         "scripts\\create_venv.ps1 builds it on the right Python version.",
@@ -79,7 +79,7 @@ from app.errors import (  # noqa: E402
     ConfigError,
     DatabaseError,
     MT5Error,
-    TradeLabError,
+    QuantDeckError,
 )
 from app.logging_config import configure_logging, get_logger  # noqa: E402
 from app.mt5.connection import MT5Connection  # noqa: E402
@@ -144,7 +144,7 @@ EXIT_CONFIG = ConfigError.exit_code
 EXIT_MT5 = MT5Error.exit_code
 EXIT_DATABASE = DatabaseError.exit_code
 
-logger = get_logger("tradelab.cli")
+logger = get_logger("quantdeck.cli")
 
 #: Default retention for `tick --store`, so repeated runs cannot grow the table
 #: without bound (Phase-1 requirement 8).
@@ -204,13 +204,13 @@ def build_parser() -> argparse.ArgumentParser:
             "reliable local storage, a deterministic signal engine and a signal journal."
         ),
         epilog=(
-            "All market data is read from a real MT5 terminal. TradeLab never generates, "
+            "All market data is read from a real MT5 terminal. QuantDeck never generates, "
             "simulates or interpolates prices, and it never places, modifies or closes an "
             "order. Signals are analysis only; a score is not a probability of profit."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--version", action="version", version=f"TradeLab {__version__} (Phase {__phase__})")
+    parser.add_argument("--version", action="version", version=f"QuantDeck {__version__} (Phase {__phase__})")
     _add_global_options(parser)
 
     subparsers = parser.add_subparsers(dest="command", metavar="COMMAND")
@@ -538,7 +538,7 @@ def build_parser() -> argparse.ArgumentParser:
     dash = _command(
         subparsers,
         "dashboard",
-        "Launch the TradeLab desktop trading terminal and visual controls",
+        "Launch the QuantDeck desktop trading terminal and visual controls",
         command_dashboard,
     )
     dash.add_argument("--web", action="store_true", help="Launch the optional browser-based Streamlit dashboard")
@@ -734,7 +734,7 @@ def command_symbols(args: argparse.Namespace, config: Config, db: Database, repo
                 if resolution.suggestions:
                     print(f"      close matches: {', '.join(resolution.suggestions)}")
             print()
-            print("TradeLab never substitutes a different symbol: update SYMBOLS in .env")
+            print("QuantDeck never substitutes a different symbol: update SYMBOLS in .env")
             print("with the exact broker symbol names shown above if one of them is correct.")
             return EXIT_MT5
         return EXIT_OK
@@ -1478,7 +1478,7 @@ def command_watch(args: argparse.Namespace, config: Config, db: Database, repos:
             # finished version of it, so refresh before every pass.
             try:
                 _sync_before_scan(config, symbols, settings, repos)
-            except TradeLabError as exc:
+            except QuantDeckError as exc:
                 # A transient MT5 problem must not kill a monitoring loop. Report
                 # it, fall back to stored data, and try again on the next pass.
                 print(f"[{format_utc(now)}] candle refresh failed: {exc}")
@@ -2147,7 +2147,7 @@ def command_preflight(args: argparse.Namespace, config: Config, db: Database, re
 
 def command_status(args: argparse.Namespace, config: Config, db: Database, repos: Repositories) -> int:
     now = utc_now()
-    lock_file = config.database_path.parent / "tradelab.lock"
+    lock_file = config.database_path.parent / "quantdeck.lock"
     lock_active = lock_file.exists()
     lock_pid = None
     if lock_active:
@@ -2511,10 +2511,10 @@ def command_dashboard(args: argparse.Namespace, config: Config, db: Database, re
             return EXIT_ERROR
 
     # Default: Native Institutional Desktop Dashboard
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     print(f"Starting {config.app_name} Desktop Terminal (v{__version__}, Phase {__phase__})...")
     print("Zero live order-execution safety enforced.")
-    app = TradeLabDesktopApp(config, db, repos)
+    app = QuantDeckDesktopApp(config, db, repos)
     app.run()
     return EXIT_OK
 
@@ -2576,7 +2576,7 @@ def run(argv: Sequence[str] | None = None) -> int:
     if not config.env_file_loaded:
         logger.warning(
             "No .env file loaded (looked for %s). Using defaults and the process "
-            "environment. Copy .env.example to .env to configure TradeLab.",
+            "environment. Copy .env.example to .env to configure QuantDeck.",
             config.env_file,
         )
     logger.debug("Configuration: %s", config.safe_summary())
@@ -2597,8 +2597,8 @@ def run(argv: Sequence[str] | None = None) -> int:
         logger.exception("MT5 error")
         print(f"MT5 error: {exc}", file=sys.stderr)
         return EXIT_MT5
-    except TradeLabError as exc:
-        logger.exception("TradeLab error")
+    except QuantDeckError as exc:
+        logger.exception("QuantDeck error")
         print(f"Error: {exc}", file=sys.stderr)
         return exc.exit_code
     except KeyboardInterrupt:

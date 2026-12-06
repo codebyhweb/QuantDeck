@@ -27,14 +27,14 @@ class TestValidConfiguration:
             MT5_SERVER="MetaQuotes-Demo",
         )
 
-        assert config.app_name == "TradeLab"
+        assert config.app_name == "QuantDeck"
         assert config.symbols == ("EURUSD", "XAUUSD", "GBPUSD")  # normalised, de-duplicated
         assert config.default_timeframe == "H1"
         assert config.sync_timeframes == ("M15", "H4")
         assert config.history_days == 90
         assert config.has_explicit_login is True
-        assert config.database_path == tmp_path / "tradelab.db"
-        assert config.log_path == tmp_path / "tradelab.log"
+        assert config.database_path == tmp_path / "quantdeck.db"
+        assert config.log_path == tmp_path / "quantdeck.log"
 
     def test_credentials_are_optional(self, tmp_path: Path) -> None:
         config = make_config(tmp_path)
@@ -165,7 +165,7 @@ class TestEnvFile:
     def test_env_file_is_loaded(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         env_file = tmp_path / ".env"
         env_file.write_text(
-            "APP_NAME=TradeLabTest\n"
+            "APP_NAME=QuantDeckTest\n"
             "SYMBOLS=EURUSD,XAUUSD\n"
             "DEFAULT_TIMEFRAME=H4\n"
             "HISTORY_DAYS=42\n"
@@ -180,7 +180,7 @@ class TestEnvFile:
         config = Config.load(env_file, base_dir=tmp_path)
 
         assert config.env_file_loaded is True
-        assert config.app_name == "TradeLabTest"
+        assert config.app_name == "QuantDeckTest"
         assert config.symbols == ("EURUSD", "XAUUSD")
         assert config.default_timeframe == "H4"
         assert config.history_days == 42

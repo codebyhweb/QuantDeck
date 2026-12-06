@@ -1,7 +1,7 @@
 """Structured logging: console + rotating-free file handler, UTC timestamps.
 
 Phase-1 requirement 23 wants every meaningful step logged to both the console
-and ``logs/tradelab.log``, and requirement 28 forbids leaking credentials. Two
+and ``logs/quantdeck.log``, and requirement 28 forbids leaking credentials. Two
 rules are enforced here:
 
 * every timestamp is UTC (``logging.Formatter.converter`` is ``time.gmtime``);
@@ -48,7 +48,7 @@ class ConsoleFormatter(UTCFormatter):
     """Console formatter that never prints a traceback.
 
     Phase-1 requirement 24: the operator gets one readable line, while the full
-    traceback still reaches ``logs/tradelab.log`` through the file handler. The
+    traceback still reaches ``logs/quantdeck.log`` through the file handler. The
     record is *copied* before the exception text is dropped, so handler order
     cannot strip the traceback from the log file.
     """

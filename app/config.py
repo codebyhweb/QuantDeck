@@ -74,7 +74,7 @@ def parse_symbols(raw: Any, *, key: str = "SYMBOLS") -> tuple[str, ...]:
     Whitespace around entries is ignored and duplicates are dropped (order
     preserved). Anything else - an empty list, or an entry containing
     characters that cannot appear in a broker symbol - is a hard error, because
-    a typo here would silently change which instrument TradeLab records.
+    a typo here would silently change which instrument QuantDeck records.
 
     Raises:
         ConfigError: if the list is empty or contains invalid entries.
@@ -156,9 +156,9 @@ def parse_timeframe(raw: Any, *, key: str = "DEFAULT_TIMEFRAME") -> str:
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True, slots=True)
 class Config:
-    """Immutable, validated TradeLab configuration."""
+    """Immutable, validated QuantDeck configuration."""
 
-    app_name: str = "TradeLab"
+    app_name: str = "QuantDeck"
 
     # --- MetaTrader 5 ------------------------------------------------------
     mt5_path: Path | None = None
@@ -171,8 +171,8 @@ class Config:
     mt5_server_utc_offset: int | None = None
 
     # --- Storage -----------------------------------------------------------
-    database_path: Path = field(default_factory=lambda: PROJECT_ROOT / "data" / "tradelab.db")
-    log_path: Path = field(default_factory=lambda: PROJECT_ROOT / "logs" / "tradelab.log")
+    database_path: Path = field(default_factory=lambda: PROJECT_ROOT / "data" / "quantdeck.db")
+    log_path: Path = field(default_factory=lambda: PROJECT_ROOT / "logs" / "quantdeck.log")
 
     # --- Data collection ---------------------------------------------------
     default_timeframe: str = "M15"
@@ -254,7 +254,7 @@ class Config:
         """Build a Config from a plain mapping (used by tests and by ``load``)."""
         root = Path(base_dir) if base_dir is not None else PROJECT_ROOT
 
-        app_name = _parse_str("APP_NAME", values.get("APP_NAME"), default="TradeLab")
+        app_name = _parse_str("APP_NAME", values.get("APP_NAME"), default="QuantDeck")
         # DEFAULT_TIMEFRAME has a documented default; SYMBOLS deliberately does
         # not, because which instruments get recorded must be an explicit choice.
         default_timeframe = parse_timeframe(
@@ -268,10 +268,10 @@ class Config:
         )
 
         database_path = _resolve_path(
-            root, _parse_str("DATABASE_PATH", values.get("DATABASE_PATH"), default="data/tradelab.db")
+            root, _parse_str("DATABASE_PATH", values.get("DATABASE_PATH"), default="data/quantdeck.db")
         )
         log_path = _resolve_path(
-            root, _parse_str("LOG_PATH", values.get("LOG_PATH"), default="logs/tradelab.log")
+            root, _parse_str("LOG_PATH", values.get("LOG_PATH"), default="logs/quantdeck.log")
         )
 
         mt5_path_raw = _parse_str("MT5_PATH", values.get("MT5_PATH"))
@@ -332,7 +332,7 @@ class Config:
             )
 
         return cls(
-            app_name=app_name or "TradeLab",
+            app_name=app_name or "QuantDeck",
             mt5_path=mt5_path,
             mt5_login=mt5_login,
             mt5_password=mt5_password,
@@ -385,7 +385,7 @@ class Config:
         )
 
 
-#: Every configuration key TradeLab reads. Public so tooling and tests can
+#: Every configuration key QuantDeck reads. Public so tooling and tests can
 #: isolate the process environment.
 ENV_KEYS: tuple[str, ...] = (
     "APP_NAME",

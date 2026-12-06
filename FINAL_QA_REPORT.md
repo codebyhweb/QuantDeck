@@ -1,19 +1,19 @@
-# TradeLab — Final System QA, End-to-End Validation & Release Readiness Audit Report
+# QuantDeck — Final System QA, End-to-End Validation & Release Readiness Audit Report
 
 **Audit Date:** 2026-10-26  
 **Auditor:** Independent Senior QA Engineer, Python Systems Auditor & Quantitative Trading Systems Tester  
-**Application:** TradeLab  
+**Application:** QuantDeck  
 **Version:** 5.0.0  
 **Phase:** Complete System Audit (Phases 1, 2, 3, 4, and 5)  
 **Overall Status:** **PASS** (100% Regression Suite Pass Rate, Zero Live Order Endpoints)  
 **Final Release-Readiness Verdict:** **APPROVED FOR CONTROLLED MANUAL SIGNAL MONITORING**  
-*(TradeLab is an informational signal tool. Automated live order placement, modification, or cancellation is strictly forbidden and absent from the entire codebase by architectural design).*
+*(QuantDeck is an informational signal tool. Automated live order placement, modification, or cancellation is strictly forbidden and absent from the entire codebase by architectural design).*
 
 ---
 
 ## 1. Executive Summary
 
-An independent, rigorous end-to-end audit was conducted across the entire TradeLab codebase. The objective of this audit was to examine whether TradeLab satisfies all functional, architectural, safety, statistical, and operational requirements across all five completed phases:
+An independent, rigorous end-to-end audit was conducted across the entire QuantDeck codebase. The objective of this audit was to examine whether QuantDeck satisfies all functional, architectural, safety, statistical, and operational requirements across all five completed phases:
 
 - **Phase 1 (Data Foundation):** Verified real MetaTrader 5 connectivity (MetaTrader 5 build 6246, login 114601629 on MetaQuotes-Demo), historical candle retrieval, gap detection, and local SQLite persistence (schema v4, 889,001 historical candles).
 - **Phase 2 (Deterministic Signals):** Verified mathematical indicator accuracy (recursive EMA, Wilder's smoothing, ATR, RSI, MACD, ADX) against independent reference implementations, market structure swings, support/resistance levels, multi-timeframe trend alignment (H4/H1/M15), and explainable 0–100 scoring.
@@ -22,7 +22,7 @@ An independent, rigorous end-to-end audit was conducted across the entire TradeL
 - **Phase 5 (Production Monitoring & Decision Support):** Verified single-instance process locking (`ProcessLock`), closed-candle boundary detection, incremental candle synchronization, broker-constrained monetary risk and position sizing (`RiskAssessment`), system preflight auditing (`PreflightService`), and unified CLI telemetry.
 
 ### Key Audit Highlights:
-1. **Zero Order Execution:** A complete static and dynamic audit confirmed that zero MT5 order-execution APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`, `TRADE_ACTION_DEAL`, `TRADE_ACTION_PENDING`) exist anywhere in production paths. TradeLab cannot place live trades.
+1. **Zero Order Execution:** A complete static and dynamic audit confirmed that zero MT5 order-execution APIs (`order_send`, `order_close`, `order_modify`, `OrderSend`, `TRADE_ACTION_DEAL`, `TRADE_ACTION_PENDING`) exist anywhere in production paths. QuantDeck cannot place live trades.
 2. **Regression Test Integrity:** Across all 30 test modules, 809 unit, integration, and adversarial tests passed cleanly (1 test conditionally skipped as intended when live MT5 is present, 0 failed, 0 errors).
 3. **No Look-Ahead Leakage:** Falsification tests with poisoned future candles proved that past signals, indicators, and feature snapshots remain 100% immutable and isolated from subsequent market mutations.
 
@@ -30,11 +30,11 @@ An independent, rigorous end-to-end audit was conducted across the entire TradeL
 
 ## 2. Repository and Environment Inspected
 
-- **Repository Root:** `D:\Antigravity\TradeLab`
+- **Repository Root:** `D:\Antigravity\QuantDeck`
 - **Operating System:** Windows 11 Enterprise (build 10.0.26100), 64-bit
 - **Python Runtime:** Python 3.13.15 64-bit (`.venv\Scripts\python.exe`)
 - **MetaTrader 5 Terminal:** Build 500.6246 (MetaQuotes-Demo, login 114601629, currency USD, leverage 1:100, retail hedging mode)
-- **Local Database:** `data/tradelab.db` (SQLite 3, size 149,008,384 bytes, 889,001 verified candles, integrity `ok`)
+- **Local Database:** `data/quantdeck.db` (SQLite 3, size 149,008,384 bytes, 889,001 verified candles, integrity `ok`)
 - **Key Dependencies:** `MetaTrader5` 5.0.45, `numpy` 2.4.4, `pandas` 2.2.3, `python-dotenv` 1.1.0, `pytest` 9.1.1
 - **Forbidden Package Verification:** `tests/test_scope_guards.py` verified the total absence of forbidden ML frameworks (`sklearn`, `torch`, `tensorflow`, `xgboost`, `lightgbm`, `statsmodels`) and server/web dependencies (`fastapi`, `flask`, `django`, `uvicorn`, `streamlit`, `dash`).
 
@@ -90,7 +90,7 @@ Results:
 ```
 Output:
 ```text
-TradeLab System Preflight Audit - v5.0.0
+QuantDeck System Preflight Audit - v5.0.0
 ----------------------------------------
 Timestamp: 2026-10-26 08:25:30 UTC
 
@@ -116,7 +116,7 @@ PREFLIGHT VERDICT: [PASS] System is READY for live signal monitoring.
 ```
 Output:
 ```text
-TradeLab Health Check
+QuantDeck Health Check
 =====================
 Checked At:          2026-10-26 08:35:55 UTC
 MT5 Connection:      OK
@@ -131,7 +131,7 @@ Terminal Build:      6246
 Symbols Available:   12260
 
 Database:            OK
-Database Path:       D:\Antigravity\TradeLab\data\tradelab.db
+Database Path:       D:\Antigravity\QuantDeck\data\quantdeck.db
 Schema Version:      4
 Integrity Check:     ok
 Symbols Stored:      4
@@ -148,7 +148,7 @@ Status:              HEALTHY
 ```
 Output:
 ```text
-TradeLab System Status - Phase 5 (v5.0.0)
+QuantDeck System Status - Phase 5 (v5.0.0)
 -----------------------------------------
 Status As Of (UTC)     : 2026-10-26 08:37:49 UTC
 Process Monitor Lock   : IDLE (No active monitor)
@@ -159,7 +159,7 @@ MetaTrader 5 Terminal:
   Account              : 114601629 (USD, 1:100)
 
 Local Storage (SQLite):
-  Database Path        : D:\Antigravity\TradeLab\data\tradelab.db
+  Database Path        : D:\Antigravity\QuantDeck\data\quantdeck.db
   Database Size        : 149,008,384 bytes
   Schema Version       : 4 (expected 4)
   Integrity Check      : ok
@@ -185,7 +185,7 @@ OPERATIONAL VERDICT: [READY] System configured for manual signal monitoring.
 ```
 Output:
 ```text
-TradeLab Live Signal Monitoring - Phase 5
+QuantDeck Live Signal Monitoring - Phase 5
 -----------------------------------------
 Monitored Symbols : EURUSD, GBPUSD, USDJPY, XAUUSD
 Signal Timeframe  : M15
@@ -214,8 +214,8 @@ Outcomes Evaluated    : 0
 
 ### A. Phase 1 — MT5 Connectivity, Historical Data & Storage Integrity
 - **Real MT5 Terminal Verified:** MT5 build 6246 connected via IPC to MetaQuotes-Demo account 114601629. All 4 configured symbols (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) verified on broker with exact point and digit parameters.
-- **Data Completeness & Zero Interpolation:** 889,001 candles stored in SQLite across M15, H1, and H4. TradeLab never generates, simulates, interpolates, or clamps market prices.
-- **SQLite Engine Reliability:** Verified SQLite schema version 4 with all 15 operational tables. Ran `PRAGMA integrity_check` directly on `data/tradelab.db` returning `ok`.
+- **Data Completeness & Zero Interpolation:** 889,001 candles stored in SQLite across M15, H1, and H4. QuantDeck never generates, simulates, interpolates, or clamps market prices.
+- **SQLite Engine Reliability:** Verified SQLite schema version 4 with all 15 operational tables. Ran `PRAGMA integrity_check` directly on `data/quantdeck.db` returning `ok`.
 
 ### B. Phase 2 — Technical Calculations, Strategy Rules & Look-Ahead Protection
 - **Mathematical Integrity:** Verified recursive EMA, Wilder's smoothing, ATR, RSI, MACD, and ADX against independent Python reference implementations without pandas. Discrepancies between app calculations and reference loops were strictly bounded below $10^{-6}$.
@@ -261,7 +261,7 @@ A rigorous code search was executed across all `.py` files in `app/`, `main.py`,
 1. **0 Live Order Execution Endpoints:** Zero functions exist in the production source tree that can submit, modify, or close live broker orders.
 2. **Static Scope Guard Verification:** `tests/test_scope_guards.py::TestNoOrderExecution::test_no_mt5_order_function_is_referenced_anywhere` passed with 0 violations.
 3. **Dynamic Mock Test:** `tests/test_phase5_integration.py::test_safety_monitoring_never_invokes_broker_order` executed a live monitoring cycle against a mocked MT5 interface and verified that zero order-related functions were invoked.
-4. **Architectural Guarantee:** TradeLab is strictly an informational signal and analysis system. The human trader manually evaluates and executes trades directly inside MetaTrader 5.
+4. **Architectural Guarantee:** QuantDeck is strictly an informational signal and analysis system. The human trader manually evaluates and executes trades directly inside MetaTrader 5.
 
 ---
 
@@ -306,7 +306,7 @@ During the final system QA, the following minor defects and usability issues wer
 
 ## 11. Final Release-Readiness Verdict
 
-TradeLab has been verified through comprehensive end-to-end testing, static scope analysis, adversarial look-ahead falsification, and live MT5 integration:
+QuantDeck has been verified through comprehensive end-to-end testing, static scope analysis, adversarial look-ahead falsification, and live MT5 integration:
 - Core monitoring and signal pipeline: **OPERATIONAL**
 - Closed-candle synchronization: **VERIFIED**
 - Signal persistence and deduplication: **VERIFIED**

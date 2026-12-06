@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Create TradeLab's virtual environment using a Python whose MetaTrader5 native
+    Create QuantDeck's virtual environment using a Python whose MetaTrader5 native
     wheel Windows will actually load.
 
 .DESCRIPTION
-    TradeLab needs the official MetaTrader5 package, which ships a compiled native
+    QuantDeck needs the official MetaTrader5 package, which ships a compiled native
     extension built separately for every CPython version. Windows code-integrity
     policies (Smart App Control, WDAC, AppLocker) judge each of those files on its
     own reputation, so the wheel for a brand-new Python release is often blocked
@@ -79,7 +79,7 @@ $requirements = Join-Path $repoRoot 'requirements.txt'
 $pyLauncher = 'py'
 if (-not (Get-Command py -ErrorAction SilentlyContinue)) { $pyLauncher = $null }
 
-# TradeLab's floor. Older releases are not worth probing at all.
+# QuantDeck's floor. Older releases are not worth probing at all.
 $minimumVersion = [version]'3.11'
 
 function Invoke-Native {
@@ -128,7 +128,7 @@ function Test-VenvLoadsMt5 {
     return @{ Ok = $ok; Detail = (($probe | Out-String).Trim()) }
 }
 
-Write-Host "TradeLab environment setup"
+Write-Host "QuantDeck environment setup"
 Write-Host "=========================="
 Write-Host "Repository : $repoRoot"
 Write-Host "Environment: $VenvPath"
@@ -161,7 +161,7 @@ if ($PythonVersion) {
     $installedVersions = Get-InstalledPythonVersions
     $supported = @($installedVersions | Where-Object { [version]$_ -ge $minimumVersion })
     if ($supported.Count -eq 0) {
-        Write-Host "TradeLab needs Python $minimumVersion or newer." -ForegroundColor Red
+        Write-Host "QuantDeck needs Python $minimumVersion or newer." -ForegroundColor Red
         if ($installedVersions.Count -eq 0) {
             Write-Host "No Python installations were found through the 'py' launcher. Install one:"
         } else {
@@ -235,7 +235,7 @@ if (-not $working) {
     Write-Host "No installed Python can load MetaTrader5 on this machine." -ForegroundColor Red
     if ($blockedAbi) {
         Write-Host "Python $blockedAbi was refused by the machine's code-integrity policy: the file is"
-        Write-Host "present but Windows will not load it. TradeLab cannot work around that."
+        Write-Host "present but Windows will not load it. QuantDeck cannot work around that."
     }
     Write-Host "Options:"
     Write-Host "  * install another Python release and re-run this script:"

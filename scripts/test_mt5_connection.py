@@ -24,7 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.config import Config  # noqa: E402
-from app.errors import ConfigError, MT5Error, TradeLabError  # noqa: E402
+from app.errors import ConfigError, MT5Error, QuantDeckError  # noqa: E402
 from app.logging_config import configure_logging  # noqa: E402
 from app.mt5.connection import (  # noqa: E402
     MT5_AVAILABLE,
@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     configure_logging(config.log_level_name, config.log_path, secrets=config.secrets(), force=True)
 
     report = Report()
-    print("TradeLab - live MetaTrader 5 integration test")
+    print("QuantDeck - live MetaTrader 5 integration test")
     print(f"Database path : {config.database_path}")
     print(f"Configured symbols: {', '.join(config.symbols)}")
     print("-" * 68)
@@ -105,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         # 2. Initialise ----------------------------------------------------
         try:
             connection.initialize()
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             report.record("Initialize MT5 terminal", FAIL, str(exc))
             print(report.summary())
             print("\nRESULT: FAIL - MT5 could not be initialised.")
@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         # 5. Discover symbols ----------------------------------------------
         try:
             names = symbols_service.available_names()
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             report.record("Discover broker symbols", FAIL, str(exc))
             names = []
         else:
@@ -184,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             try:
                 tick = market.fetch_tick(target)
-            except TradeLabError as exc:
+            except QuantDeckError as exc:
                 report.record("Retrieve one real tick", FAIL, str(exc))
             else:
                 report.record(
@@ -200,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             try:
                 frame = market.fetch_latest_candles(target, timeframe, max(1, args.candles))
-            except TradeLabError as exc:
+            except QuantDeckError as exc:
                 report.record("Retrieve real candles", FAIL, str(exc))
             else:
                 if frame.empty:

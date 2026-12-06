@@ -39,7 +39,7 @@ from app.analysis.candles import frame_from_candle_rows
 from app.analysis.context import MarketContext, build_context
 from app.config import Config
 from app.database.repositories import Repositories, SignalSaveResult
-from app.errors import TradeLabError
+from app.errors import QuantDeckError
 from app.learning.models import LearnedAssessment
 from app.logging_config import get_logger
 from app.signals.explanation import snapshot_json
@@ -162,7 +162,7 @@ class SignalService:
 
         frames = self.load_frames(symbol, moment)
         if not frames:
-            raise TradeLabError(
+            raise QuantDeckError(
                 f"No stored candles for {symbol}. Run 'python main.py sync-history --symbols {symbol}' first."
             )
 
@@ -202,7 +202,7 @@ class SignalService:
         try:
             context = self.build_market_context(upper, now=now)
             decision = self.strategy.evaluate(context)
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.error("Signal generation for %s failed: %s", upper, exc)
             return SignalOutcome(symbol=upper, error=str(exc))
 
@@ -220,7 +220,7 @@ class SignalService:
 
         try:
             saved = self._persist(decision, context)
-        except TradeLabError as exc:
+        except QuantDeckError as exc:
             logger.error("Storing the %s signal for %s failed: %s", decision.signal_type, upper, exc)
             return SignalOutcome(symbol=upper, decision=decision, error=str(exc))
 

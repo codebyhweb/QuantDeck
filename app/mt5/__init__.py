@@ -6,7 +6,7 @@
 
 This package intentionally re-exports nothing: the ``MetaTrader5`` package is
 imported lazily by the modules that need it, so importing ``app.mt5`` (or any
-other TradeLab module) never fails on a machine where MT5 is unavailable.
+other QuantDeck module) never fails on a machine where MT5 is unavailable.
 """
 
 from __future__ import annotations

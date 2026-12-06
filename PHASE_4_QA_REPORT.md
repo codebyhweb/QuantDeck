@@ -1,8 +1,8 @@
-# TradeLab Phase 4 — Comprehensive QA, Persistent Learning & Adaptive Prediction Validation Report
+# QuantDeck Phase 4 — Comprehensive QA, Persistent Learning & Adaptive Prediction Validation Report
 
 **Audit Date:** 2026-10-26  
 **Auditor:** Senior QA Engineer, Quantitative Trading Systems Auditor & ML Validation Specialist  
-**Application:** TradeLab  
+**Application:** QuantDeck  
 **Version:** 4.0.0  
 **Phase:** Phase 4 of 5 (Adaptive Learning, Signal Performance Memory & Prediction Improvement)  
 **Overall Status:** **PASS** (with documented operational requirements)  
@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary
 
-Phase 4 of TradeLab has been rigorously audited, stress-tested, and verified against all architectural and statistical requirements. Phase 4 introduces a persistent signal memory, execution-consistent outcome tracking, rolling performance analytics with small-sample protection, pure NumPy statistical probability calibration, chronological walk-forward validation, concept/performance drift monitoring, and strict model lifecycle governance.
+Phase 4 of QuantDeck has been rigorously audited, stress-tested, and verified against all architectural and statistical requirements. Phase 4 introduces a persistent signal memory, execution-consistent outcome tracking, rolling performance analytics with small-sample protection, pure NumPy statistical probability calibration, chronological walk-forward validation, concept/performance drift monitoring, and strict model lifecycle governance.
 
 ### Key Audit Findings:
 1. **Deterministic Baseline Strategy Remains Unaltered:**
@@ -38,7 +38,7 @@ Phase 4 of TradeLab has been rigorously audited, stress-tested, and verified aga
 - **Shell:** PowerShell 7 / Windows PowerShell
 - **Python Runtime:** Python 3.13.15 (`.venv\Scripts\python.exe`)
 - **MetaTrader 5 Package:** 5.0.45
-- **Database Engine:** SQLite 3 (Database file: `data/tradelab.db`, 148,992,000 bytes)
+- **Database Engine:** SQLite 3 (Database file: `data/quantdeck.db`, 148,992,000 bytes)
 - **Core Dependencies:** `MetaTrader5` 5.0.45, `numpy` 2.4.4, `pandas` 2.2.3, `pytest` 9.1.1, `python-dotenv` 1.1.0
 - **Scope Guard Verification:** `tests/test_scope_guards.py` verified that no forbidden third-party machine learning (`sklearn`, `torch`, `tensorflow`, `xgboost`, `lightgbm`, `statsmodels`) or web frameworks (`flask`, `fastapi`, `django`, `dash`, `streamlit`) are present in the repository.
 
@@ -77,7 +77,7 @@ Phase 4 of TradeLab has been rigorously audited, stress-tested, and verified aga
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
-rootdir: D:\Antigravity\TradeLab
+rootdir: D:\Antigravity\QuantDeck
 configfile: pytest.ini
 collected 782 items
 
@@ -219,7 +219,7 @@ During QA auditing and test construction, five defects were discovered and corre
 ## 11. Baseline-versus-Candidate Results Using Actual Available Evidence
 
 - **Baseline Definition:** Original Phase 2 `TrendPullbackV1` deterministic strategy evaluated under Phase 3 execution assumptions.
-- **Real Database Audit:** The live database `data/tradelab.db` contains real market candles across 4 symbols (EURUSD, GBPUSD, USDJPY, XAUUSD) and 4 journaled `WAIT` signals. There are currently 0 finalized actionable `BUY`/`SELL` trade outcomes in the live journal.
+- **Real Database Audit:** The live database `data/quantdeck.db` contains real market candles across 4 symbols (EURUSD, GBPUSD, USDJPY, XAUUSD) and 4 journaled `WAIT` signals. There are currently 0 finalized actionable `BUY`/`SELL` trade outcomes in the live journal.
 - **Training Guardrail Test:** Running `python main.py learning-train` on the live database correctly blocks training:
   ```text
   Training blocked: Insufficient finalized training observations: 0 available, minimum 20 required.
@@ -268,9 +268,9 @@ During QA auditing and test construction, five defects were discovered and corre
 
 All existing unit, integration, and adversarial tests from prior phases were executed:
 - **Phase 1 (Data Foundation):** 100% PASS (MT5 connectivity, candle parsing, timestamp handling, gap detection, database persistence).
-- **Phase 2 (Deterministic Signals):** 100% PASS ([tests/test_phase2_audit_suite.py](file:///d:/Antigravity/TradeLab/tests/test_phase2_audit_suite.py), indicator correctness, score breakdown, multi-timeframe alignment, journal immutability).
-- **Phase 3 (Backtesting Engine):** 100% PASS ([tests/test_phase3_audit_suite.py](file:///d:/Antigravity/TradeLab/tests/test_phase3_audit_suite.py), replay engine, trade simulation, P&L, drawdown, performance metrics).
-- **Scope Guards:** 100% PASS ([tests/test_scope_guards.py](file:///d:/Antigravity/TradeLab/tests/test_scope_guards.py), zero unauthorized packages).
+- **Phase 2 (Deterministic Signals):** 100% PASS ([tests/test_phase2_audit_suite.py](file:///d:/Antigravity/QuantDeck/tests/test_phase2_audit_suite.py), indicator correctness, score breakdown, multi-timeframe alignment, journal immutability).
+- **Phase 3 (Backtesting Engine):** 100% PASS ([tests/test_phase3_audit_suite.py](file:///d:/Antigravity/QuantDeck/tests/test_phase3_audit_suite.py), replay engine, trade simulation, P&L, drawdown, performance metrics).
+- **Scope Guards:** 100% PASS ([tests/test_scope_guards.py](file:///d:/Antigravity/QuantDeck/tests/test_scope_guards.py), zero unauthorized packages).
 - **Result:** **PASS**. Zero regressions detected across 782 total tests.
 
 ---
@@ -279,7 +279,7 @@ All existing unit, integration, and adversarial tests from prior phases were exe
 
 1. **Real-Market Model Promotion is BLOCKED by Sample Size:**
    - *Status:* **BLOCKED (Expected & Compliant)**
-   - *Reason:* The live database `data/tradelab.db` contains real market candles but 0 completed manual trade outcomes.
+   - *Reason:* The live database `data/quantdeck.db` contains real market candles but 0 completed manual trade outcomes.
    - *Resolution:* Running `learning-train` on the live database correctly halts with an `Insufficient training observations` error. This is a mandatory safety feature, not a bug. Model promotion on real data will become unblocked once 20 actionable signals have been journaled and evaluated over time.
 2. **Terminal-Dependent Live Integration:**
    - `tests/test_resources.py:63` skipped when real MT5 package is installed (by design).
@@ -324,6 +324,6 @@ Phase 4 meets all engineering, data integrity, anti-leakage, and statistical gov
 ### Phase 5 Decision: **NOT READY FOR LIVE EXECUTION / READY FOR OBSERVATIONAL DEPLOYMENT**
 
 **Detailed Rationale:**
-1. **Safety Constraints:** TradeLab is strictly an analysis and signal system for manual review. Phase 5 introduces execution connectivity, which must never be enabled until real, point-in-time manual signals have been accumulated in `data/tradelab.db` across several market regimes.
+1. **Safety Constraints:** QuantDeck is strictly an analysis and signal system for manual review. Phase 5 introduces execution connectivity, which must never be enabled until real, point-in-time manual signals have been accumulated in `data/quantdeck.db` across several market regimes.
 2. **Sample Size Requirements:** Current live database contains 0 completed actionable trade outcomes. Per Section 12, 19, and 33 of the specification, model promotion must remain blocked until at least 20 eligible, finalized historical outcomes have been accumulated and chronologically validated.
-3. **Operational Recommendation:** Deploy TradeLab in Phase 4 observation mode (`python main.py watch` or daily `python main.py scan`). Allow the system to generate signals, evaluate outcomes incrementally via `learning-update`, and accumulate empirical evidence before proceeding to any automated execution phase.
+3. **Operational Recommendation:** Deploy QuantDeck in Phase 4 observation mode (`python main.py watch` or daily `python main.py scan`). Allow the system to generate signals, evaluate outcomes incrementally via `learning-update`, and accumulate empirical evidence before proceeding to any automated execution phase.

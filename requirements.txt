@@ -1,4 +1,4 @@
-# TradeLab - Phase 1 dependencies
+# QuantDeck - Phase 1 dependencies
 #
 # Only packages that are actually imported are listed here.
 #
@@ -8,7 +8,7 @@
 # development machine while cp313 loaded fine, so 3.13 is the verified choice.
 # See the Troubleshooting section of README.md.
 #
-# numpy is NOT a runtime dependency: TradeLab never imports it directly, it
+# numpy is NOT a runtime dependency: QuantDeck never imports it directly, it
 # arrives via pandas, and MT5 rate arrays are handed straight to pandas rather
 # than manipulated as arrays. It is used by the test suite only.
 

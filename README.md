@@ -1,4 +1,4 @@
-# TradeLab
+# QuantDeck
 
 > Local MT5 quantitative research: deterministic signals, tick-accurate backtests, walk-forward learning.
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-TradeLab is a local-first quantitative research and decision-support system for MetaTrader 5. It pulls
+QuantDeck is a local-first quantitative research and decision-support system for MetaTrader 5. It pulls
 real broker data, runs a deterministic technical engine, backtests with no look-ahead bias, calibrates
 probabilities with walk-forward cross-validation, and monitors live signals in a desktop dashboard.
 It never places orders — it is research infrastructure, not an execution bot.
@@ -35,7 +35,7 @@ It never places orders — it is research infrastructure, not an execution bot.
 ## Project Structure
 
 ```
-TradeLab/
+QuantDeck/
 ├── `app/` — services: data, engine, backtest, learning, monitoring
 ├── `ui/` — Tkinter terminal and Streamlit dashboard
 ├── `tests/` — pytest suite covering each layer
@@ -45,7 +45,7 @@ TradeLab/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/TradeLab
+git clone https://github.com/codebyhweb/QuantDeck
 ```
 
 ```

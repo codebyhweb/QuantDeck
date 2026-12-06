@@ -1,6 +1,6 @@
 """Risk assessment and manual decision support calculator (Phase 5, Section 7).
 
-TradeLab is a signal and prediction tool, NOT an order-execution engine.
+QuantDeck is a signal and prediction tool, NOT an order-execution engine.
 This module translates mathematical price distances (entry, stop-loss, take-profit)
 into concrete risk figures (points, pips, monetary risk, recommended volume, spread cost)
 for manual trader evaluation in MetaTrader 5.
@@ -56,7 +56,7 @@ class RiskAssessment:
     # Warnings & Advice
     warnings: tuple[str, ...]
     disclaimer: str = (
-        "INFORMATIONAL ONLY: TradeLab does NOT execute, modify, or manage live trades. "
+        "INFORMATIONAL ONLY: QuantDeck does NOT execute, modify, or manage live trades. "
         "Reference entry is not a guaranteed fill price. Slippage and live market spread "
         "may affect real execution. Verify all parameters in MetaTrader 5 before trading."
     )

@@ -180,8 +180,8 @@ def test_console_log_widget(shared_tk: Any) -> None:
 # 3. Desktop Application Integration Tests
 # ===========================================================================
 def test_desktop_app_initialization_and_navigation(tmp_path: Path, shared_tk: Any) -> None:
-    """Verify TradeLabDesktopApp constructs all 10 views and navigates cleanly."""
-    from app.ui.desktop import TradeLabDesktopApp
+    """Verify QuantDeckDesktopApp constructs all 10 views and navigates cleanly."""
+    from app.ui.desktop import QuantDeckDesktopApp
     from app.database.schema import create_schema
 
     db_path = tmp_path / "test_ui.db"
@@ -192,7 +192,7 @@ def test_desktop_app_initialization_and_navigation(tmp_path: Path, shared_tk: An
     from dataclasses import replace
     config = replace(Config.load(), database_path=db_path)
 
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         # Check all 10 views exist
         expected_views = {
@@ -230,7 +230,7 @@ def test_desktop_app_initialization_and_navigation(tmp_path: Path, shared_tk: An
 
 def test_desktop_signal_detail_risk_calculator(tmp_path: Path, shared_tk: Any) -> None:
     """Verify Signal Detail loads decision snapshot and computes risk sizing."""
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     from app.database.schema import create_schema
     from dataclasses import replace
 
@@ -241,7 +241,7 @@ def test_desktop_signal_detail_risk_calculator(tmp_path: Path, shared_tk: Any) -
 
     config = replace(Config.load(), database_path=db_path)
 
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         sample_signal = {
             "uuid": "test-uuid-1234",
@@ -273,7 +273,7 @@ def test_desktop_signal_detail_risk_calculator(tmp_path: Path, shared_tk: Any) -
 
 def test_desktop_immutable_snapshot_preservation(tmp_path: Path, shared_tk: Any) -> None:
     """Verify that altering subsequent market bars does NOT alter decision-time snapshots."""
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     from app.database.schema import create_schema
     from dataclasses import replace
 
@@ -283,7 +283,7 @@ def test_desktop_immutable_snapshot_preservation(tmp_path: Path, shared_tk: Any)
     repos = Repositories.create(db)
 
     config = replace(Config.load(), database_path=db_path)
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         orig_signal = {
             "uuid": "immutable-sig-999",
@@ -316,7 +316,7 @@ def test_desktop_immutable_snapshot_preservation(tmp_path: Path, shared_tk: Any)
 
 def test_desktop_csv_export_sanitization(tmp_path: Path, shared_tk: Any) -> None:
     """Verify that CSV exports safely neutralize potential formula injection characters."""
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     from app.database.schema import create_schema
     from dataclasses import replace
 
@@ -339,7 +339,7 @@ def test_desktop_csv_export_sanitization(tmp_path: Path, shared_tk: Any) -> None
     ))
 
     config = replace(Config.load(), database_path=db_path)
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         app.rep_in_type.set("Signal History CSV")
         app._generate_report_preview()
@@ -355,7 +355,7 @@ def test_desktop_csv_export_sanitization(tmp_path: Path, shared_tk: Any) -> None
 def test_desktop_monitor_thread_safety(tmp_path: Path, shared_tk: Any) -> None:
     """Verify that starting and stopping the monitor background thread is thread-safe with SQLite."""
     import time
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     from app.database.schema import create_schema
     from dataclasses import replace
 
@@ -365,7 +365,7 @@ def test_desktop_monitor_thread_safety(tmp_path: Path, shared_tk: Any) -> None:
     repos = Repositories.create(db)
 
     config = replace(Config.load(), database_path=db_path)
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         app.mon_chk_sync.set(False)  # No live MT5 in unit test
         app.mon_in_interval.delete(0, "end")
@@ -399,14 +399,14 @@ def test_desktop_backtest_date_selectors(shared_tk, tmp_path):
     """Verifies that the Backtesting Engine view features interactive date dropdowns and presets."""
     from datetime import timezone
     from app.database.schema import create_schema
-    from app.ui.desktop import TradeLabDesktopApp
+    from app.ui.desktop import QuantDeckDesktopApp
     db_path = tmp_path / "test_ui_bt.db"
     db = Database(db_path)
     create_schema(db)
     repos = Repositories.create(db)
 
     config = Config.load()
-    app = TradeLabDesktopApp(config, db, repos, root=shared_tk)
+    app = QuantDeckDesktopApp(config, db, repos, root=shared_tk)
     try:
         app.navigate_to("backtest")
         assert app._current_view_key == "backtest"

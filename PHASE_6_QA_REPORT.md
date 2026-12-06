@@ -5,16 +5,16 @@
 - **Lead QA Engineer & Security Auditor**: Independent Quantitative QA & Systems Security Engineering
 - **Audit Target**: Phase 6 — Local Trading Dashboard, Visual Controls, Service Integration & Security
 - **Operating Environment**: Windows 11 (64-bit), Python 3.13.15, MetaTrader 5 Build 6246
-- **Database**: SQLite 3, Schema Version 4 (`data/tradelab.db`, 149 MB, 889,001 historical candles)
+- **Database**: SQLite 3, Schema Version 4 (`data/quantdeck.db`, 149 MB, 889,001 historical candles)
 - **Final Release Decision**: **PASS — READY FOR LOCAL UI USE**
 
 ---
 
 ## 1. Executive Summary
 
-This independent audit rigorously tested the graphical user interface added in Phase 6 of TradeLab and evaluated its integration with all preceding phases (Phases 1 through 5).
+This independent audit rigorously tested the graphical user interface added in Phase 6 of QuantDeck and evaluated its integration with all preceding phases (Phases 1 through 5).
 
-TradeLab is a private, locally operated algorithmic trading-signal and quantitative decision-support tool. The graphical interface was designed to facilitate operational oversight, preflight verification, historical replay inspection, and client-side position sizing without requiring routine CLI interaction.
+QuantDeck is a private, locally operated algorithmic trading-signal and quantitative decision-support tool. The graphical interface was designed to facilitate operational oversight, preflight verification, historical replay inspection, and client-side position sizing without requiring routine CLI interaction.
 
 ### Primary Audit Findings:
 1. **Zero Order Execution Integrity**:
@@ -58,7 +58,7 @@ Every implemented view and control was traced to its underlying domain service a
 | **Overview** | KPI cards, status text, recent signals table | `Repositories.signals.recent()`, `candles.count()`, `learning.get_active_model()` | Verified DB query matches card numbers exactly. | **PASS** |
 | **Live Signals** | Filter by symbol, type, limit; Inspect button | `Database.query()` on `signals` table with parameterized filters | Verified filters return only matching records. | **PASS** |
 | **Signal Detail** | Feature snapshot, manual risk form, Recalculate button | `Repositories.learning.get_features()`, `compute_risk_assessment()` | Point-in-time snapshot preservation verified. Client-side risk sizing validated. | **PASS** |
-| **Market Monitor** | Start/Stop monitoring, polling interval entry, live log | `MonitoringService`, `ProcessLock('tradelab.lock')` | Background thread worker executes without freezing UI. Lockfile created/released cleanly. | **PASS** |
+| **Market Monitor** | Start/Stop monitoring, polling interval entry, live log | `MonitoringService`, `ProcessLock('quantdeck.lock')` | Background thread worker executes without freezing UI. Lockfile created/released cleanly. | **PASS** |
 | **MT5 & Preflight** | "Run Full Preflight" async button | `PreflightService.run_preflight()` | Asynchronous worker executes 7-point audit and populates checklist table. | **PASS** |
 | **Backtesting** | Parameter inputs, "Run Backtest" button | `BacktestService.run_backtest()`, `replay_symbol()` | Chronological replay executed asynchronously; metrics table populated. | **PASS** |
 | **Performance** | Performance KPIs, breakdown table | `Database.query()` on `learning_outcomes` JOIN `signals` | Win rate, profit factor, and average R-multiples match database records. | **PASS** |
@@ -71,7 +71,7 @@ Every implemented view and control was traced to its underlying domain service a
 ## 4. Monitoring Lifecycle & Concurrency Audit
 
 1. **Process Lock Enforcement**:
-   - `TradeLabDesktopApp` verifies `tradelab.lock` before starting background monitoring.
+   - `QuantDeckDesktopApp` verifies `quantdeck.lock` before starting background monitoring.
    - If another monitor process is active, a clear warning dialog informs the operator and prevents launching competing loops.
 2. **Lifecycle State Management**:
    - Start Monitoring disables the Start button and enables the Stop button.
@@ -114,8 +114,8 @@ All capabilities from prior phases were verified to remain fully intact:
 
 ## 7. Known Limitations & Documented Behaviors
 
-1. **Native Window Rendering**: On minimal Linux server environments without X11/Wayland or Tcl/Tk installed, the desktop GUI will report a missing display. This is expected as TradeLab is built for local desktop operation alongside MT5 on Windows.
-2. **Manual Execution**: TradeLab does not provide a "1-Click Trade" feature. The user must manually review the signal in TradeLab and execute the position in the MetaTrader 5 terminal.
+1. **Native Window Rendering**: On minimal Linux server environments without X11/Wayland or Tcl/Tk installed, the desktop GUI will report a missing display. This is expected as QuantDeck is built for local desktop operation alongside MT5 on Windows.
+2. **Manual Execution**: QuantDeck does not provide a "1-Click Trade" feature. The user must manually review the signal in QuantDeck and execute the position in the MetaTrader 5 terminal.
 
 ---
 
@@ -152,4 +152,4 @@ streamlit run ui/dashboard.py
 ================================================================================
 ```
 
-TradeLab Phase 6 meets all acceptance criteria. It provides a robust, institutional, local-first graphical terminal that integrates directly with existing services, preserves data immutability, enforces strict zero-order execution boundaries, and maintains 100% test passage across all six phases.
+QuantDeck Phase 6 meets all acceptance criteria. It provides a robust, institutional, local-first graphical terminal that integrates directly with existing services, preserves data immutability, enforces strict zero-order execution boundaries, and maintains 100% test passage across all six phases.

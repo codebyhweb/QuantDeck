@@ -1,4 +1,4 @@
-"""Comprehensive test suite for TradeLab Phase 4 Adaptive Learning.
+"""Comprehensive test suite for QuantDeck Phase 4 Adaptive Learning.
 
 Covers:
 A. Signal Memory & Idempotence

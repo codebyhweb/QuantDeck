@@ -206,7 +206,7 @@ class TestValidateCandles:
 
         assert result.valid == []
         assert result.rejected == 1
-        # The original record is untouched - TradeLab never edits broker data.
+        # The original record is untouched - QuantDeck never edits broker data.
         assert record["high"] == 1.05 and record["low"] == 1.09
 
     def test_empty_batch(self) -> None:

@@ -1,6 +1,6 @@
-"""TradeLab exception hierarchy.
+"""QuantDeck exception hierarchy.
 
-Every error raised by TradeLab derives from :class:`TradeLabError`, which lets
+Every error raised by QuantDeck derives from :class:`QuantDeckError`, which lets
 the CLI print a single readable line for expected failures while the log file
 still keeps the full traceback for debugging (see Phase-1 requirement 24).
 
@@ -10,8 +10,8 @@ still keeps the full traceback for debugging (see Phase-1 requirement 24).
 from __future__ import annotations
 
 
-class TradeLabError(Exception):
-    """Base class for every error TradeLab raises deliberately."""
+class QuantDeckError(Exception):
+    """Base class for every error QuantDeck raises deliberately."""
 
     exit_code = 1
 
@@ -19,7 +19,7 @@ class TradeLabError(Exception):
 # --------------------------------------------------------------------------
 # Configuration
 # --------------------------------------------------------------------------
-class ConfigError(TradeLabError):
+class ConfigError(QuantDeckError):
     """Configuration is missing or malformed (bad .env, invalid timeframe...)."""
 
     exit_code = 2
@@ -28,7 +28,7 @@ class ConfigError(TradeLabError):
 # --------------------------------------------------------------------------
 # MetaTrader 5
 # --------------------------------------------------------------------------
-class MT5Error(TradeLabError):
+class MT5Error(QuantDeckError):
     """Base class for every MetaTrader 5 problem."""
 
     exit_code = 3
@@ -37,7 +37,7 @@ class MT5Error(TradeLabError):
 class MT5UnavailableError(MT5Error):
     """The ``MetaTrader5`` Python package could not be imported.
 
-    Typically means TradeLab is running outside Windows, or the package was
+    Typically means QuantDeck is running outside Windows, or the package was
     never installed in the active virtual environment.
     """
 
@@ -57,7 +57,7 @@ class MT5DataError(MT5Error):
 # --------------------------------------------------------------------------
 # Storage
 # --------------------------------------------------------------------------
-class DatabaseError(TradeLabError):
+class DatabaseError(QuantDeckError):
     """SQLite schema, write or read failure."""
 
     exit_code = 4

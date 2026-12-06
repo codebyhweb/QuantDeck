@@ -276,7 +276,7 @@ class TestServiceConstruction:
 # Terminal clock offset (MT5 gives server time, not UTC)
 # ---------------------------------------------------------------------------
 class TestServerClockOffset:
-    """MT5 epoch fields carry the broker's server clock; TradeLab stores UTC."""
+    """MT5 epoch fields carry the broker's server clock; QuantDeck stores UTC."""
 
     @staticmethod
     def _service(tmp_path, **overrides) -> MarketDataService:
@@ -439,7 +439,7 @@ class TestServerClockOffset:
         """KNOWN LIMITATION, asserted so nobody 'fixes' it by accident.
 
         Bar times alone cannot distinguish "the broker clock is +3h" from "the
-        market closed exactly 3h ago" - both produce the same reading. TradeLab
+        market closed exactly 3h ago" - both produce the same reading. QuantDeck
         therefore relies on MT5_SERVER_UTC_OFFSET (or a stored measurement) for
         that window, and the README says so.
         """

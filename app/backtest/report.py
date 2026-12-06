@@ -64,7 +64,7 @@ def render_summary(
     result: BacktestRunResult,
     *,
     groups: "Mapping[str, Sequence[GroupPerformance]]" | None = None,
-    title: str = "TradeLab Backtest",
+    title: str = "QuantDeck Backtest",
 ) -> str:
     """The headline report (requirement 56, and the answer set of requirement 89)."""
     metrics = result.metrics

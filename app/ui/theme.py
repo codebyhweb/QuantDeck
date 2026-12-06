@@ -1,6 +1,6 @@
-"""TradeLab Phase 6 - Modern Dark Navy & Clean Green Design System.
+"""QuantDeck Phase 6 - Modern Dark Navy & Clean Green Design System.
 
-Provides consistent color tokens, typography, and styling for the TradeLab
+Provides consistent color tokens, typography, and styling for the QuantDeck
 desktop and dashboard interface.
 """
 

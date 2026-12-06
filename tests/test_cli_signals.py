@@ -32,7 +32,7 @@ GENERATED = datetime(2026, 10, 8, 10, 30)
 def write_env_file(tmp_path: Path, **overrides: str) -> Path:
     """A complete .env pointing at a scratch database."""
     values = {
-        "APP_NAME": "TradeLab",
+        "APP_NAME": "QuantDeck",
         "SYMBOLS": "EURUSD",
         "DEFAULT_TIMEFRAME": "M15",
         "SYNC_TIMEFRAMES": "M15,H1,H4",

@@ -1,4 +1,4 @@
-"""Repositories: every SQL statement TradeLab runs lives here.
+"""Repositories: every SQL statement QuantDeck runs lives here.
 
 Keeping SQL in one module means the services stay free of query strings and the
 schema stays verifiable in one place. Repositories accept and return plain

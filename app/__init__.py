@@ -1,4 +1,4 @@
-"""TradeLab - local MetaTrader 5 market-data infrastructure, signal engine, historical backtester, and adaptive learning.
+"""QuantDeck - local MetaTrader 5 market-data infrastructure, signal engine, historical backtester, and adaptive learning.
 
 Phase 1: connect to a real MT5 terminal, download real broker market data,
 validate it, and store it reliably in a local SQLite database.
@@ -17,7 +17,7 @@ Phase 5: production readiness, live signal monitoring, decision support, preflig
 verification, risk calculation, and final system integration.
 
 Still out of scope and deliberately absent: automatic order placement, live broker order
-endpoints, and web/app surface. TradeLab strictly produces signals for manual evaluation.
+endpoints, and web/app surface. QuantDeck strictly produces signals for manual evaluation.
 """
 
 from __future__ import annotations

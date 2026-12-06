@@ -1,4 +1,4 @@
-"""TradeLab Phase 6 - Streamlit Web Dashboard Alternative (Standalone).
+"""QuantDeck Phase 6 - Streamlit Web Dashboard Alternative (Standalone).
 
 This file provides an optional browser-based UI using Streamlit for users
 who prefer a web interface. It connects to the exact same underlying services,
@@ -48,7 +48,7 @@ from app.timeutils import format_utc, utc_now
 
 # Page configuration
 st.set_page_config(
-    page_title=f"TradeLab Terminal (v{__version__})",
+    page_title=f"QuantDeck Terminal (v{__version__})",
     page_icon="📈",
     layout="wide",
     initial_sidebar_state="expanded",

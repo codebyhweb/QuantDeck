@@ -4,7 +4,7 @@ Phase-1 requirements 12-14. Three rules drive the design:
 
 1. Everything shown comes from the connected broker - nothing is invented.
 2. A requested symbol is *never* silently substituted. If ``EURUSD`` is missing
-   because the broker calls it ``EURUSDm``, TradeLab reports the miss and lists
+   because the broker calls it ``EURUSDm``, QuantDeck reports the miss and lists
    close matches, and the operator decides.
 3. A symbol that exists but is hidden is made visible with
    ``mt5.symbol_select(symbol, True)``, and the return value is checked.
@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Iterable, Sequence
 
-from app.errors import MT5DataError, MT5SymbolError, TradeLabError
+from app.errors import MT5DataError, MT5SymbolError, QuantDeckError
 from app.logging_config import get_logger
 from app.mt5.connection import MT5Connection
 
@@ -49,7 +49,7 @@ def derive_currencies(symbol: str) -> tuple[str | None, str | None]:
 
 @dataclass(frozen=True, slots=True)
 class SymbolDetails:
-    """Everything TradeLab needs to know about one broker symbol.
+    """Everything QuantDeck needs to know about one broker symbol.
 
     Field names mirror the ``market_symbols`` table exactly. Values come
     straight from ``mt5.symbol_info()`` except ``base_currency``/``quote_currency``,
@@ -183,7 +183,7 @@ class SymbolService:
         if self._symbol_pool is None:
             try:
                 self._symbol_pool = tuple(self.available_names())
-            except (TradeLabError, ImportError) as exc:
+            except (QuantDeckError, ImportError) as exc:
                 # ImportError covers a broken/blocked native extension that
                 # reported as available at import time. Suggestions are advisory:
                 # they must never turn a "symbol not found" report into a crash.

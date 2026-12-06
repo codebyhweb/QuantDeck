@@ -1,6 +1,6 @@
-"""TradeLab Phase 6 - Desktop Dashboard Application.
+"""QuantDeck Phase 6 - Desktop Dashboard Application.
 
-Implements the institutional desktop graphical user interface for TradeLab
+Implements the institutional desktop graphical user interface for QuantDeck
 using standard library tkinter/ttk matching the dark navy & green design system.
 
 10 Native Functional Views:
@@ -16,7 +16,7 @@ using standard library tkinter/ttk matching the dark navy & green design system.
 10. Settings & Diagnostics: Configuration inspector, safe backup, copyable system diagnostics
 
 Safety Guarantee:
-TradeLab is strictly a signal and decision-support tool. The UI contains ZERO live order execution,
+QuantDeck is strictly a signal and decision-support tool. The UI contains ZERO live order execution,
 modification, or closure controls.
 """
 
@@ -93,7 +93,7 @@ from app.ui.theme import (
     configure_ttk_styles,
 )
 
-logger = get_logger("tradelab.ui")
+logger = get_logger("quantdeck.ui")
 
 for _stream in (sys.stdout, sys.stderr):
     _reconfigure = getattr(_stream, "reconfigure", None)
@@ -104,8 +104,8 @@ for _stream in (sys.stdout, sys.stderr):
             pass
 
 
-class TradeLabDesktopApp:
-    """Institutional TradeLab Desktop Application Shell."""
+class QuantDeckDesktopApp:
+    """Institutional QuantDeck Desktop Application Shell."""
 
     def __init__(self, config: Config, db: Database, repos: Repositories, root: tk.Tk | None = None) -> None:
         self.config = config
@@ -127,7 +127,7 @@ class TradeLabDesktopApp:
 
         # Initialize Root Window
         self.root = root if root is not None else tk.Tk()
-        self.root.title(f"TradeLab Desktop Terminal - Phase {__phase__} (v{__version__})")
+        self.root.title(f"QuantDeck Desktop Terminal - Phase {__phase__} (v{__version__})")
         self.root.geometry("1380x850")
         self.root.minsize(1100, 700)
         self.root.configure(bg=BG_ROOT)
@@ -369,7 +369,7 @@ class TradeLabDesktopApp:
         self.lbl_clock.config(text=f"UTC: {format_utc(now)}")
 
         # Check lockfile presence
-        lock_path = self.config.database_path.parent / "tradelab.lock"
+        lock_path = self.config.database_path.parent / "quantdeck.lock"
         is_locked, _ = ProcessLock.is_locked(lock_path)
         if is_locked or self._is_monitoring:
             self.badge_monitor.set_status("MONITORING")
@@ -506,7 +506,7 @@ class TradeLabDesktopApp:
         # Health summary lines
         lines = [
             f"Database       : {self.config.database_path.name} (Schema v4 OK)",
-            f"Lockfile       : {'ACTIVE' if (ProcessLock.is_locked(self.config.database_path.parent / 'tradelab.lock')[0] or self._is_monitoring) else 'CLEARED'}",
+            f"Lockfile       : {'ACTIVE' if (ProcessLock.is_locked(self.config.database_path.parent / 'quantdeck.lock')[0] or self._is_monitoring) else 'CLEARED'}",
             f"Strategy       : {self.strategy_settings.strategy_name} ({self.strategy_settings.strategy_version})",
             f"Signal TF      : {self.strategy_settings.signal_timeframe} (Context: {','.join(self.strategy_settings.context_timeframes)})",
             f"Data Window    : {getattr(self.config, 'history_days', 365)} days",
@@ -770,7 +770,7 @@ class TradeLabDesktopApp:
 
         tk.Label(
             right_col,
-            text="Hypothetical position sizing for manual review. TradeLab never places broker orders.",
+            text="Hypothetical position sizing for manual review. QuantDeck never places broker orders.",
             font=FONT_SMALL,
             fg=TEXT_MUTED,
             bg=BG_CARD,
@@ -1034,12 +1034,12 @@ class TradeLabDesktopApp:
         if self._is_monitoring:
             return
 
-        lock_path = self.config.database_path.parent / "tradelab.lock"
+        lock_path = self.config.database_path.parent / "quantdeck.lock"
         is_locked, holder_pid = ProcessLock.is_locked(lock_path)
         if is_locked and holder_pid != os.getpid():
             messagebox.showwarning(
                 "Monitor Active",
-                f"Another TradeLab instance (PID {holder_pid}) is currently running live monitoring.\n"
+                f"Another QuantDeck instance (PID {holder_pid}) is currently running live monitoring.\n"
                 "Please stop that instance before starting monitoring here.",
             )
             return
@@ -1056,7 +1056,7 @@ class TradeLabDesktopApp:
         if hasattr(self, "btn_auto_pilot"):
             self.btn_auto_pilot.config(text="⏹ Stop Auto-Pilot Monitor", style="Secondary.TButton")
         self.mon_status_badge.set_status("MONITORING")
-        self.monitor_console.append_line(f"Starting TradeLab monitor loop (interval={interval:.1f}s, sync_mt5={sync_mt5})...", "INFO")
+        self.monitor_console.append_line(f"Starting QuantDeck monitor loop (interval={interval:.1f}s, sync_mt5={sync_mt5})...", "INFO")
 
         # Monitoring callback for signals
         def _on_signal(outcome: SignalOutcome) -> None:
@@ -1996,9 +1996,9 @@ class TradeLabDesktopApp:
         if rep_type == "System Status & Health":
             now = utc_now()
             lines = [
-                "# TradeLab Comprehensive Operational Status Report",
+                "# QuantDeck Comprehensive Operational Status Report",
                 f"- **Generated At**: {format_utc(now)}",
-                f"- **Software Version**: TradeLab {__version__} (Phase {__phase__})",
+                f"- **Software Version**: QuantDeck {__version__} (Phase {__phase__})",
                 f"- **Database Path**: {self.config.database_path.resolve()}",
                 f"- **Stored Candles**: {self.repos.candles.count():,} bars",
                 f"- **Stored Signals**: {self.repos.signals.count():,} signals",
@@ -2054,7 +2054,7 @@ class TradeLabDesktopApp:
         export_dir.mkdir(parents=True, exist_ok=True)
 
         ext = ".csv" if "CSV" in rep_type else ".md"
-        filename = f"tradelab_export_{int(time.time())}{ext}"
+        filename = f"quantdeck_export_{int(time.time())}{ext}"
         target_path = (export_dir / filename).resolve()
 
         # Strict containment check to prevent directory traversal
@@ -2145,9 +2145,9 @@ class TradeLabDesktopApp:
 
         diag_lines = [
             f"Platform            : {sys.platform} ({sys.version.split()[0]})",
-            f"TradeLab Version    : {__version__} (Phase {__phase__})",
+            f"QuantDeck Version    : {__version__} (Phase {__phase__})",
             f"Schema Version      : v4 (Tables: 15 verified)",
-            f"Lockfile Location   : {self.config.database_path.parent / 'tradelab.lock'}",
+            f"Lockfile Location   : {self.config.database_path.parent / 'quantdeck.lock'}",
             f"MT5 Terminal Path   : {str(self.config.mt5_path) if self.config.mt5_path else 'Default installation'}",
             f"Zero-Order Safety   : PASS (Verified 0 live order execution endpoints)",
             f"Report Timestamp    : {format_utc(utc_now())}",
